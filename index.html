@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sdk.minepi.com https://cdn.tailwindcss.com; connect-src 'self' https://socialchain.app https://api.minepi.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'self' https://*.pinet.com https://*.minepi.com;">
+
+    <title>pispace - Decentralized Cloud</title>
+    
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; }
+        .btn-primary { background-color: #8b5cf6; transition: 0.2s; }
+        .btn-primary:hover { background-color: #7c3aed; }
+    </style>
+</head>
+<body class="p-4 pb-20">
+
+    <header class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-purple-400">pispace</h1>
+        <div id="auth-area" class="flex items-center space-x-2">
+            <span id="auth-status" class="text-xs bg-purple-900 text-purple-200 px-2 py-1 rounded">Authenticating...</span>
+            <button id="login-btn" onclick="authenticateUser()" class="hidden text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1 rounded font-bold transition">Login with Pi</button>
+        </div>
+    </header>
+
+    <nav class="flex space-x-2 mb-6 text-sm">
+        <button onclick="switchTab('marketplace')" class="flex-1 py-2 bg-purple-600 rounded font-semibold">Marketplace</button>
+        <button onclick="switchTab('provider')" class="flex-1 py-2 bg-slate-800 rounded">Provider</button>
+        <button onclick="switchTab('dashboard')" class="flex-1 py-2 bg-slate-800 rounded">Dashboard</button>
+    </nav>
+
+    <section id="marketplace" class="space-y-4">
+        <h2 class="text-lg font-semibold mb-2">Deploy Server</h2>
+        <div class="card p-4 flex justify-between items-center">
+            <div>
+                <h3 class="font-bold text-purple-300">Nano Node</h3>
+                <p class="text-xs text-slate-400">2 vCPU • 4GB RAM • 50GB NVMe</p>
+                <p class="text-sm font-bold mt-2">10 Pi <span class="text-xs font-normal text-slate-400">/mo</span></p>
+            </div>
+            <button onclick="deployServer('Nano')" class="btn-primary px-4 py-2 rounded text-sm font-semibold">Deploy Now</button>
+        </div>
+        <div class="card p-4 flex justify-between items-center border-purple-500 border-2">
+            <div>
+                <h3 class="font-bold text-purple-300">Pro Compute</h3>
+                <p class="text-xs text-slate-400">4 vCPU • 16GB RAM • 200GB NVMe</p>
+                <p class="text-sm font-bold mt-2">35 Pi <span class="text-xs font-normal text-slate-400">/mo</span></p>
+            </div>
+            <button onclick="deployServer('Pro')" class="btn-primary px-4 py-2 rounded text-sm font-semibold">Deploy Now</button>
+        </div>
+    </section>
+
+    <section id="provider" class="hidden space-y-4">
+        <h2 class="text-lg font-semibold mb-2">Node Provider Portal</h2>
+        <div class="card p-6 text-center">
+            <p class="text-sm text-slate-400 mb-4">Connect your idle hardware to earn Pi automatically.</p>
+            <button onclick="connectNode()" class="btn-primary px-6 py-3 rounded-full font-bold w-full">Connect Node (Auto-Discovery)</button>
+        </div>
+    </section>
+
+    <section id="dashboard" class="hidden space-y-4">
+        <h2 class="text-lg font-semibold mb-2">Live Infrastructure</h2>
+        <div id="deployedInstances" class="space-y-4">
+            <p class="text-sm text-slate-400 text-center mt-10">No instances deployed yet.</p>
+        </div>
+    </section>
+
+    <script>
+        function showLoginBtn(msg = "Auth Failed") {
+            document.getElementById('auth-status').innerText = msg;
+            document.getElementById('auth-status').classList.remove('bg-purple-900');
+            document.getElementById('auth-status').classList.add('bg-red-800');
+            document.getElementById('login-btn').classList.remove('hidden');
+        }
+
+        async function initPi() {
+            if (typeof Pi === 'undefined') {
+                showLoginBtn("Pi SDK Not Loaded");
+                return;
+            }
+
+            try {
+                await Pi.init({ version: "2.0" });
+                const authTimeout = setTimeout(() => {
+                    if(document.getElementById('auth-status').innerText === "Authenticating...") {
+                        showLoginBtn("Timeout. Tap to Login.");
+                    }
+                }, 5000);
+                authenticateUser(authTimeout);
+            } catch (e) {
+                showLoginBtn("Init Error");
+            }
+        }
+
+        async function authenticateUser(authTimeout) {
+            try {
+                const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+                if(authTimeout) clearTimeout(authTimeout);
+                
+                const accessToken = auth.accessToken;
+                const response = await fetch("https://api.minepi.com/v2/me", {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${accessToken}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    window.piUser = data;
+                    const statusEl = document.getElementById('auth-status');
+                    statusEl.innerText = "Hi, " + data.username;
+                    statusEl.classList.replace('bg-purple-900', 'bg-green-800');
+                    document.getElementById('login-btn').classList.add('hidden');
+                } else {
+                    showLoginBtn("Auth Failed");
+                }
+            } catch (error) {
+                if(authTimeout) clearTimeout(authTimeout);
+                showLoginBtn("Auth Error");
+            }
+        }
+
+        function onIncompletePaymentFound(payment) { console.log("Incomplete payment:", payment); }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        function connectNode() {
+            alert("Node connected! (Simulated)");
+        }
+
+        async function deployServer(tier) {
+            if (!window.piUser) {
+                alert("Please login with Pi first.");
+                return;
+            }
+
+            const prices = { 'Nano': 10, 'Pro': 35 };
+            const amount = prices[tier];
+            
+            try {
+                Pi.createPayment({
+                    amount: amount,
+                    memo: `Deploy ${tier} Node on pispace`,
+                    metadata: { tier: tier },
+                }, {
+                    onReadyForServerApproval: async (paymentId) => {
+                        try {
+                            const res = await fetch('/api/approve', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ paymentId })
+                            });
+                            if (!res.ok) throw new Error("Approval failed");
+                        } catch (e) { alert("Payment approval error."); }
+                    },
+                    onReadyForServerCompletion: async (paymentId, txid) => {
+                        try {
+                            const res = await fetch('/api/complete', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ paymentId, txid })
+                            });
+                            if (!res.ok) {
+                                let errorMsg = "Completion failed";
+                                try { const errData = await res.json(); if(errData.error) errorMsg = errData.error; } catch(e) {}
+                                throw new Error(errorMsg);
+                            }
+                            
+                            alert("Payment Successful!");
+                            switchTab('dashboard');
+                            const dash = document.getElementById('deployedInstances');
+                            if(dash.innerHTML.includes('No instances')) dash.innerHTML = '';
+                            
+                            const instanceDiv = document.createElement('div');
+                            instanceDiv.className = 'card p-4';
+                            instanceDiv.innerHTML = `
+                                <div class="flex justify-between items-center mb-3">
+                                    <h3 class="font-bold text-purple-300">${tier} Instance</h3>
+                                    <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded">Running</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-2">SSH: root@192.168.${Math.floor(Math.random() * 255)}.1</p>
+                            `;
+                            dash.appendChild(instanceDiv);
+                        } catch (e) { alert("Completion Error: " + e.message); }
+                    },
+                    onCancel: () => { alert("Payment cancelled."); },
+                    onError: (error) => { alert("Payment error."); }
+                });
+            } catch (error) { console.error(error); }
+        }
+
+        window.onload = initPi;
+    </script>
+</body>
+                                                          </html>
