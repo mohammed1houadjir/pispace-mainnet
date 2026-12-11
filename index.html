@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,11 +46,11 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold tracking-tight text-purple-300">pispace</h1>
-                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
+                    <span id="badge-network" class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
                         DePIN • Pi Network
                     </span>
                 </div>
-                <p class="text-xs text-slate-300 mt-1">
+                <p id="header-tagline" class="text-xs text-slate-300 mt-1">
                     Decentralized VPS &amp; Compute Marketplace powered by distributed nodes and Pi Payments.
                 </p>
             </div>
@@ -65,7 +65,18 @@
             </div>
         </div>
 
-        <div id="session-meta" class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-400">
+        <!-- Language Switcher -->
+        <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <span id="lang-label" class="text-[11px] text-slate-400 font-medium">Language:</span>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Language switcher">
+                <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="text-[11px] px-2.5 py-1 rounded-md font-semibold bg-purple-600 text-white transition">EN</button>
+                <button type="button" id="lang-btn-ar" onclick="setLanguage('ar')" class="text-[11px] px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">العربية</button>
+                <button type="button" id="lang-btn-zh" onclick="setLanguage('zh')" class="text-[11px] px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">中文</button>
+                <button type="button" id="lang-btn-ru" onclick="setLanguage('ru')" class="text-[11px] px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">РУС</button>
+            </div>
+        </div>
+
+        <div id="session-meta" class="mt-2.5 pt-2.5 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-400">
             <span id="wallet-preview">Wallet: Not connected yet</span>
             <span id="env-badge" class="text-amber-300">Checking Pi Browser...</span>
         </div>
@@ -74,10 +85,10 @@
     <!-- Project Overview & Pi Next Value Summary -->
     <section class="glass-card p-3.5 mb-4 text-xs text-slate-300 leading-relaxed">
         <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
-            <span class="font-bold text-purple-300">Distributed Cloud Alternative (AWS / DO / Hetzner)</span>
-            <span class="text-[11px] text-emerald-300 font-semibold">U2A Buyer Rental • A2U Provider Rewards</span>
+            <span id="overview-title" class="font-bold text-purple-300">Distributed Cloud Alternative (AWS / DO / Hetzner)</span>
+            <span id="overview-flows" class="text-[11px] text-emerald-300 font-semibold">U2A Buyer Rental • A2U Provider Rewards</span>
         </div>
-        <p class="text-slate-400">
+        <p id="overview-desc" class="text-slate-400">
             Rent VPS instances with Pi without fiat/credit cards, or monetize idle hardware across independent distributed nodes with live CPU/RAM telemetry.
         </p>
     </section>
@@ -86,7 +97,7 @@
     <section id="domain-status-section" class="accent-card p-4 mb-4">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
             <div>
-                <span class="text-[10px] uppercase tracking-wider text-purple-300 font-semibold">Domain Claim &amp; Linking Status</span>
+                <span id="domain-kicker" class="text-[10px] uppercase tracking-wider text-purple-300 font-semibold">Domain Claim &amp; Linking Status</span>
                 <h2 class="text-sm sm:text-base font-bold text-white">pispace.pi ↔ pispace-mainnet.vercel.app</h2>
             </div>
             <span id="domain-claim-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold">
@@ -94,22 +105,22 @@
             </span>
         </div>
 
-        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+        <p id="domain-desc" class="text-xs text-slate-300 leading-relaxed mb-3">
             Target deadline for tentative domain claim &amp; utility verification: <strong class="text-purple-200">December 19, 2026</strong>. Connected Pi app must complete setup checklist, engage at least <strong class="text-white">5 unique KYC-approved Pioneers</strong>, and maintain real utility.
         </p>
 
         <div class="grid grid-cols-3 gap-2 text-[11px] mb-3">
             <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
-                <div class="text-slate-400">Setup Checklist</div>
-                <div class="text-emerald-300 font-semibold mt-0.5">Auth &amp; SDK Ready</div>
+                <div id="domain-lbl-checklist" class="text-slate-400">Setup Checklist</div>
+                <div id="domain-val-checklist" class="text-emerald-300 font-semibold mt-0.5">Auth &amp; SDK Ready</div>
             </div>
             <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
-                <div class="text-slate-400">KYC Pioneers</div>
+                <div id="domain-lbl-kyc" class="text-slate-400">KYC Pioneers</div>
                 <div id="kyc-progress-text" class="text-amber-300 font-semibold mt-0.5">0 / 5 Logged</div>
             </div>
             <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
-                <div class="text-slate-400">Utility &amp; Policy</div>
-                <div class="text-sky-300 font-semibold mt-0.5">DePIN + Policy</div>
+                <div id="domain-lbl-utility" class="text-slate-400">Utility &amp; Policy</div>
+                <div id="domain-val-utility" class="text-sky-300 font-semibold mt-0.5">DePIN + Policy</div>
             </div>
         </div>
 
@@ -117,7 +128,7 @@
             <span id="domain-visit-note" class="text-[11px] text-slate-300">
                 Sign in inside Pi Browser to record your session toward domain readiness.
             </span>
-            <button id="record-kyc-btn" onclick="recordPioneerEngagement()" class="text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg font-bold transition">
+            <button type="button" id="record-kyc-btn" onclick="recordPioneerEngagement()" class="text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg font-bold transition">
                 Log Pioneer Visit
             </button>
         </div>
@@ -125,16 +136,16 @@
 
     <!-- Navigation Tabs -->
     <nav class="grid grid-cols-4 gap-1.5 mb-5 text-xs font-semibold">
-        <button id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
+        <button type="button" id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
             VPS Pool
         </button>
-        <button id="tab-btn-provider" onclick="switchTab('provider')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+        <button type="button" id="tab-btn-provider" onclick="switchTab('provider')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
             Provider
         </button>
-        <button id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+        <button type="button" id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
             Dashboard
         </button>
-        <button id="tab-btn-architecture" onclick="switchTab('architecture')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+        <button type="button" id="tab-btn-architecture" onclick="switchTab('architecture')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
             Why Pi Next
         </button>
     </nav>
@@ -142,20 +153,20 @@
     <!-- Tab 1: Decentralized VPS Marketplace (U2A) -->
     <section id="marketplace" class="space-y-3.5">
         <div class="flex justify-between items-center">
-            <h2 class="text-base font-bold text-slate-100">Rent Decentralized VPS (U2A Payment)</h2>
-            <span class="text-[11px] text-slate-400">Pay in Pi • No Card Required</span>
+            <h2 id="mkt-title" class="text-base font-bold text-slate-100">Rent Decentralized VPS (U2A Payment)</h2>
+            <span id="mkt-sub" class="text-[11px] text-slate-400">Pay in Pi • No Card Required</span>
         </div>
 
         <div class="glass-card p-4 flex justify-between items-center gap-3">
             <div>
                 <div class="flex items-center gap-2">
                     <h3 class="font-bold text-purple-300 text-sm sm:text-base">Nano VPS</h3>
-                    <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Bots &amp; Web</span>
+                    <span id="nano-tag" class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Bots &amp; Web</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-1">2 vCPU • 4GB RAM • 50GB NVMe • Distributed Node</p>
-                <p class="text-sm font-bold text-white mt-2">10 Pi <span class="text-xs font-normal text-slate-400">/ cycle</span></p>
+                <p id="nano-specs" class="text-xs text-slate-400 mt-1">2 vCPU • 4GB RAM • 50GB NVMe • Distributed Node</p>
+                <p class="text-sm font-bold text-white mt-2">10 Pi <span id="cycle-nano" class="text-xs font-normal text-slate-400">/ cycle</span></p>
             </div>
-            <button onclick="deployServer('Nano VPS', 10, 2, 4)" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
+            <button type="button" onclick="deployServer('Nano VPS', 10, 2, 4)" class="btn-primary rent-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
                 Rent with Pi
             </button>
         </div>
@@ -164,12 +175,12 @@
             <div>
                 <div class="flex items-center gap-2">
                     <h3 class="font-bold text-purple-200 text-sm sm:text-base">Pro VPS</h3>
-                    <span class="text-[10px] bg-purple-500/30 text-purple-100 px-2 py-0.5 rounded">Compute &amp; Data</span>
+                    <span id="pro-tag" class="text-[10px] bg-purple-500/30 text-purple-100 px-2 py-0.5 rounded">Compute &amp; Data</span>
                 </div>
-                <p class="text-xs text-slate-300/90 mt-1">4 vCPU • 16GB RAM • 200GB NVMe • High-Throughput Node</p>
-                <p class="text-sm font-bold text-white mt-2">35 Pi <span class="text-xs font-normal text-slate-300">/ cycle</span></p>
+                <p id="pro-specs" class="text-xs text-slate-300/90 mt-1">4 vCPU • 16GB RAM • 200GB NVMe • High-Throughput Node</p>
+                <p class="text-sm font-bold text-white mt-2">35 Pi <span id="cycle-pro" class="text-xs font-normal text-slate-300">/ cycle</span></p>
             </div>
-            <button onclick="deployServer('Pro VPS', 35, 4, 16)" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
+            <button type="button" onclick="deployServer('Pro VPS', 35, 4, 16)" class="btn-primary rent-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
                 Rent with Pi
             </button>
         </div>
@@ -179,21 +190,21 @@
     <section id="provider" class="hidden space-y-4">
         <div class="glass-card p-5">
             <div class="flex justify-between items-center gap-2 mb-1">
-                <h2 class="text-base font-bold text-purple-300">Hardware Provider Portal (A2U Ready)</h2>
-                <span class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">Earn Pi</span>
+                <h2 id="prov-title" class="text-base font-bold text-purple-300">Hardware Provider Portal (A2U Ready)</h2>
+                <span id="prov-badge" class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">Earn Pi</span>
             </div>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+            <p id="prov-desc" class="text-xs text-slate-400 mb-4 leading-relaxed">
                 Turn idle PCs, servers, or spare compute capacity into distributed Pi nodes and track A2U reward eligibility.
             </p>
 
             <div class="space-y-3 mb-4">
                 <div>
-                    <label class="block text-xs text-slate-300 mb-1">Node Identifier</label>
+                    <label id="prov-lbl-alias" for="node-alias" class="block text-xs text-slate-300 mb-1">Node Identifier</label>
                     <input id="node-alias" type="text" placeholder="e.g. pispace-node-eu-01" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-xs text-slate-300 mb-1">Allocated vCPU</label>
+                        <label id="prov-lbl-vcpu" for="node-vcpu" class="block text-xs text-slate-300 mb-1">Allocated vCPU</label>
                         <select id="node-vcpu" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
                             <option value="2">2 vCPU</option>
                             <option value="4" selected>4 vCPU</option>
@@ -201,7 +212,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-300 mb-1">Allocated RAM</label>
+                        <label id="prov-lbl-ram" for="node-ram" class="block text-xs text-slate-300 mb-1">Allocated RAM</label>
                         <select id="node-ram" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
                             <option value="4">4 GB RAM</option>
                             <option value="16" selected>16 GB RAM</option>
@@ -211,7 +222,7 @@
                 </div>
             </div>
 
-            <button onclick="registerNode()" class="btn-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+            <button type="button" id="prov-submit-btn" onclick="registerNode()" class="btn-primary w-full py-3 rounded-xl text-sm font-bold text-white">
                 Register Idle Hardware Node
             </button>
 
@@ -222,14 +233,14 @@
     <!-- Tab 3: Live Dashboard & Telemetry -->
     <section id="dashboard" class="hidden space-y-3.5">
         <div class="flex justify-between items-center">
-            <h2 class="text-base font-bold text-slate-100">Live Servers &amp; Telemetry</h2>
+            <h2 id="dash-title" class="text-base font-bold text-slate-100">Live Servers &amp; Telemetry</h2>
             <span id="allocation-count" class="text-xs text-purple-300 font-semibold">0 active</span>
         </div>
 
         <div id="deployedInstances" class="space-y-3">
-            <div class="glass-card p-6 text-center">
-                <p class="text-sm text-slate-300 font-medium">No active nodes or VPS instances yet</p>
-                <p class="text-xs text-slate-400 mt-1">Rent a VPS under <span class="text-purple-300">VPS Pool</span> or register hardware under <span class="text-purple-300">Provider</span> to inspect live CPU &amp; RAM telemetry.</p>
+            <div id="dash-empty-card" class="glass-card p-6 text-center">
+                <p id="dash-empty-title" class="text-sm text-slate-300 font-medium">No active nodes or VPS instances yet</p>
+                <p id="dash-empty-sub" class="text-xs text-slate-400 mt-1">Rent a VPS under VPS Pool or register hardware under Provider to inspect live CPU &amp; RAM telemetry.</p>
             </div>
         </div>
     </section>
@@ -237,27 +248,466 @@
     <!-- Tab 4: Problem, Solution & Pi Next Fit -->
     <section id="architecture" class="hidden space-y-3">
         <div class="glass-card p-4">
-            <h2 class="text-sm font-bold text-purple-300 mb-1.5">Why pispace Fits Pi Next</h2>
+            <h2 id="arch-title" class="text-sm font-bold text-purple-300 mb-1.5">Why pispace Fits Pi Next</h2>
             <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-                <li><strong class="text-white">Real DePIN Utility:</strong> Distributed compute &amp; VPS for websites, bots, and data workloads paid in Pi.</li>
-                <li><strong class="text-white">Solves Cloud Barriers:</strong> Removes centralized monopolies, high fiat costs, and idle hardware waste.</li>
-                <li><strong class="text-white">Developer &amp; Mainnet Ready:</strong> Pi Auth, U2A/A2U payment flows, and pispace.pi domain workflow.</li>
+                <li id="arch-b1"><strong class="text-white">Real DePIN Utility:</strong> Distributed compute &amp; VPS for websites, bots, and data workloads paid in Pi.</li>
+                <li id="arch-b2"><strong class="text-white">Solves Cloud Barriers:</strong> Removes centralized monopolies, high fiat costs, and idle hardware waste.</li>
+                <li id="arch-b3"><strong class="text-white">Developer &amp; Mainnet Ready:</strong> Pi Auth, U2A/A2U payment flows, and pispace.pi domain workflow.</li>
             </ul>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="mt-8 pt-4 border-t border-slate-800/80 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-400">
-        <span>pispace • Decentralized Cloud on Pi</span>
-        <a href="/privacy-policy.html" class="text-purple-300 hover:underline">Privacy Policy</a>
+        <span id="footer-brand">pispace • Decentralized Cloud on Pi</span>
+        <a id="footer-policy" href="/privacy-policy.html" class="text-purple-300 hover:underline">Privacy Policy</a>
     </footer>
 
     <script>
+        const I18N = {
+            en: {
+                dir: "ltr",
+                langAttr: "en",
+                badgeNetwork: "DePIN • Pi Network",
+                tagline: "Decentralized VPS & Compute Marketplace powered by distributed nodes and Pi Payments.",
+                loginBtn: "Login with Pi",
+                langLabel: "Language:",
+                walletDisconnected: "Wallet: Not connected yet",
+                walletPrefix: "Wallet:",
+                walletSdkActive: "Pi SDK Active",
+                envChecking: "Checking Pi Browser...",
+                envReady: "Pi Browser Ready",
+                envOutside: "Open in Pi Browser for Pi SDK",
+                overviewTitle: "Distributed Cloud Alternative (AWS / DO / Hetzner)",
+                overviewFlows: "U2A Buyer Rental • A2U Provider Rewards",
+                overviewDesc: "Rent VPS instances with Pi without fiat/credit cards, or monetize idle hardware across independent distributed nodes with live CPU/RAM telemetry.",
+                domainKicker: "Domain Claim & Linking Status",
+                domainPendingBadge: "Pending 5 KYC Pioneers",
+                domainReachedBadge: "5+ Pioneer Checkpoints Reached",
+                domainDesc: 'Target deadline for tentative domain claim & utility verification: <strong class="text-purple-200">December 19, 2026</strong>. Connected Pi app must complete setup checklist, engage at least <strong class="text-white">5 unique KYC-approved Pioneers</strong>, and maintain real utility.',
+                lblChecklist: "Setup Checklist",
+                valChecklist: "Auth & SDK Ready",
+                lblKyc: "KYC Pioneers",
+                loggedSuffix: "Logged",
+                lblUtility: "Utility & Policy",
+                valUtility: "DePIN + Policy",
+                domainNoteDefault: "Sign in inside Pi Browser to record your session toward domain readiness.",
+                domainNoteNeedLogin: "Sign in with Pi first so your username can be logged.",
+                domainNoteReached: (n, list) => `Recorded ${n} unique sessions (${list}). Ready to submit domain claim in Pi Browser.`,
+                logVisitBtn: "Log Pioneer Visit",
+                tabMkt: "VPS Pool",
+                tabProv: "Provider",
+                tabDash: "Dashboard",
+                tabArch: "Why Pi Next",
+                mktTitle: "Rent Decentralized VPS (U2A Payment)",
+                mktSub: "Pay in Pi • No Card Required",
+                nanoTag: "Bots & Web",
+                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • Distributed Node",
+                proTag: "Compute & Data",
+                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • High-Throughput Node",
+                cycle: "/ cycle",
+                rentBtn: "Rent with Pi",
+                provTitle: "Hardware Provider Portal (A2U Ready)",
+                provBadge: "Earn Pi",
+                provDesc: "Turn idle PCs, servers, or spare compute capacity into distributed Pi nodes and track A2U reward eligibility.",
+                provLblAlias: "Node Identifier",
+                provPlaceholder: "e.g. pispace-node-eu-01",
+                provLblVcpu: "Allocated vCPU",
+                provLblRam: "Allocated RAM",
+                provSubmit: "Register Idle Hardware Node",
+                provFeedback: (alias, vcpu, ram, owner) => `Node "${alias}" (${vcpu} vCPU, ${ram} GB RAM) registered for A2U reward tracking (${owner}).`,
+                dashTitle: "Live Servers & Telemetry",
+                activeSuffix: "active",
+                dashEmptyTitle: "No active nodes or VPS instances yet",
+                dashEmptySub: "Rent a VPS under VPS Pool or register hardware under Provider to inspect live CPU & RAM telemetry.",
+                archTitle: "Why pispace Fits Pi Next",
+                archB1: '<strong class="text-white">Real DePIN Utility:</strong> Distributed compute & VPS for websites, bots, and data workloads paid in Pi.',
+                archB2: '<strong class="text-white">Solves Cloud Barriers:</strong> Removes centralized monopolies, high fiat costs, and idle hardware waste.',
+                archB3: '<strong class="text-white">Developer & Mainnet Ready:</strong> Pi Auth, U2A/A2U payment flows, and pispace.pi domain workflow.',
+                footerBrand: "pispace • Decentralized Cloud on Pi",
+                footerPolicy: "Privacy Policy",
+                authAuthenticating: "Authenticating...",
+                authTapToLogin: "Tap to Login",
+                authFailed: "Auth Failed",
+                authOpenPi: "Open in Pi Browser",
+                authInitErr: "Init Error",
+                authHi: (u) => `Hi, ${u}`,
+                alertNeedLogin: "Please sign in with your Pi account first.",
+                alertOutsidePi: "Pi payment API is unavailable outside Pi Browser.",
+                alertApproveErr: "Payment approval error.",
+                alertCompleteErr: (msg) => "Completion Error: " + msg,
+                alertPaymentOk: "U2A Payment Successful! VPS node allocated.",
+                alertCancelled: "Payment cancelled.",
+                alertPaymentErr: "Payment error.",
+                cardProviderBadge: "A2U Ready",
+                cardProviderRole: (owner) => `Operator: ${owner} • Contributing idle compute capacity`,
+                cardRentedBadge: "Running (U2A)",
+                cardRentedRole: (user) => `Rented by @${user}`,
+                cpuLbl: "CPU Telemetry:",
+                ramLbl: "RAM Telemetry:"
+            },
+            ar: {
+                dir: "rtl",
+                langAttr: "ar",
+                badgeNetwork: "DePIN • شبكة Pi",
+                tagline: "سوق لامركزي لتأجير سيرفرات VPS وموارد الحوسبة عبر عُقد موزعة ومدفوعات Pi.",
+                loginBtn: "دخول عبر Pi",
+                langLabel: "اللغة:",
+                walletDisconnected: "المحفظة: غير متصلة بعد",
+                walletPrefix: "المحفظة:",
+                walletSdkActive: "محفظة Pi SDK نشطة",
+                envChecking: "جارٍ فحص متصفح Pi...",
+                envReady: "متصفح Pi جاهز",
+                envOutside: "افتح داخل Pi Browser لتفعيل SDK",
+                overviewTitle: "بديل سحابة لامركزي (AWS / DO / Hetzner)",
+                overviewFlows: "تأجير U2A للمشتري • مكافآت A2U للمزوّد",
+                overviewDesc: "استأجر سيرفرات VPS بعملة Pi دون بطاقات بنكية، أو شارك طاقة أجهزتك الخاملة عبر عُقد مستقلة مع قياسات حية للمعالج والذاكرة.",
+                domainKicker: "حالة المطالبة بالدومين وربطه",
+                domainPendingBadge: "بانتظار 5 مستخدمين KYC",
+                domainReachedBadge: "تم تسجيل 5+ جلسات روّاد",
+                domainDesc: 'الموعد النهائي للمطالبة المؤقتة بالدومين والتحقق من المنفعة: <strong class="text-purple-200">19 ديسمبر 2026</strong>. يجب إكمال قائمة الإعداد، وتفاعل <strong class="text-white">5 مستخدمين مختلفين موثقين KYC</strong> على الأقل، وتقديم منفعة حقيقية.',
+                lblChecklist: "قائمة الإعداد",
+                valChecklist: "المصادقة و SDK جاهزان",
+                lblKyc: "روّاد KYC",
+                loggedSuffix: "مسجّل",
+                lblUtility: "المنفعة والسياسة",
+                valUtility: "DePIN + الخصوصية",
+                domainNoteDefault: "سجّل الدخول داخل Pi Browser لتسجيل جلستك ضمن جاهزية الدومين.",
+                domainNoteNeedLogin: "سجّل الدخول بحساب Pi أولاً ليتم تسجيل اسم المستخدم.",
+                domainNoteReached: (n, list) => `تم تسجيل ${n} جلسات (${list}). جاهز لإرسال طلب الدومين في Pi Browser.`,
+                logVisitBtn: "تسجيل زيارة رائد",
+                tabMkt: "سوق VPS",
+                tabProv: "مزوّد العتاد",
+                tabDash: "لوحة القياس",
+                tabArch: "لماذا Pi Next",
+                mktTitle: "استئجار سيرفر VPS لامركزي (دفع U2A)",
+                mktSub: "الدفع بـ Pi • بدون بطاقة بنكية",
+                nanoTag: "بوتات ومواقع",
+                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • عقدة موزعة",
+                proTag: "حوسبة وبيانات",
+                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • عقدة عالية الأداء",
+                cycle: "/ دورة",
+                rentBtn: "استئجار بـ Pi",
+                provTitle: "بوابة مزوّد العتاد (جاهز لـ A2U)",
+                provBadge: "اربح Pi",
+                provDesc: "حوّل الأجهزة أو السيرفرات الخاملة إلى عُقد ضمن شبكة Pi وتابع أهلية مكافآت A2U.",
+                provLblAlias: "معرّف العقدة",
+                provPlaceholder: "مثال: pispace-node-dz-01",
+                provLblVcpu: "أنوية vCPU المخصصة",
+                provLblRam: "الذاكرة RAM المخصصة",
+                provSubmit: "تسجيل عقدة عتاد خامل",
+                provFeedback: (alias, vcpu, ram, owner) => `تم تسجيل العقدة "${alias}" (${vcpu} vCPU، ${ram} GB RAM) لتتبع مكافآت A2U (${owner}).`,
+                dashTitle: "السيرفرات والقياسات الحية",
+                activeSuffix: "نشط",
+                dashEmptyTitle: "لا توجد عُقد أو سيرفرات نشطة بعد",
+                dashEmptySub: "استأجر سيرفراً من سوق VPS أو سجّل عتاداً من مزوّد العتاد لعرض قياسات المعالج والذاكرة.",
+                archTitle: "لماذا يتميّز pispace في Pi Next؟",
+                archB1: '<strong class="text-white">منفعة DePIN حقيقية:</strong> موارد حوسبة وسيرفرات للمواقع والبوتات والبيانات مقابل Pi.',
+                archB2: '<strong class="text-white">حل أزمات السحابة:</strong> تجاوز الاحتكار المركزي، تكاليف البطاقات البنكية، وهدر الأجهزة الخاملة.',
+                archB3: '<strong class="text-white">جاهزية للمطورين و Mainnet:</strong> مصادقة Pi، مسارات U2A و A2U، وربط دومين pispace.pi.',
+                footerBrand: "pispace • سحابة لامركزية على Pi",
+                footerPolicy: "سياسة الخصوصية",
+                authAuthenticating: "جارٍ المصادقة...",
+                authTapToLogin: "اضغط للدخول",
+                authFailed: "فشل الدخول",
+                authOpenPi: "افتح في Pi Browser",
+                authInitErr: "خطأ التهيئة",
+                authHi: (u) => `أهلاً، ${u}`,
+                alertNeedLogin: "يرجى تسجيل الدخول بحساب Pi أولاً.",
+                alertOutsidePi: "واجهة الدفع متاحة فقط داخل متصفح Pi Browser.",
+                alertApproveErr: "حدث خطأ أثناء اعتماد الدفع.",
+                alertCompleteErr: (msg) => "خطأ في إتمام الدفع: " + msg,
+                alertPaymentOk: "تم الدفع بنجاح! تم تخصيص مورد السيرفر.",
+                alertCancelled: "تم إلغاء عملية الدفع.",
+                alertPaymentErr: "حدث خطأ أثناء الدفع.",
+                cardProviderBadge: "جاهز لـ A2U",
+                cardProviderRole: (owner) => `المشغّل: ${owner} • مشاركة طاقة حوسبية خاملة`,
+                cardRentedBadge: "يعمل (U2A)",
+                cardRentedRole: (user) => `مستأجر بواسطة @${user}`,
+                cpuLbl: "قياس المعالج:",
+                ramLbl: "قياس الذاكرة:"
+            },
+            zh: {
+                dir: "ltr",
+                langAttr: "zh-CN",
+                badgeNetwork: "DePIN • Pi 网络",
+                tagline: "基于分布式节点与 Pi 支付的去中心化 VPS 与算力市场。",
+                loginBtn: "使用 Pi 登录",
+                langLabel: "语言：",
+                walletDisconnected: "钱包：尚未连接",
+                walletPrefix: "钱包：",
+                walletSdkActive: "Pi SDK 已启用",
+                envChecking: "正在检测 Pi Browser...",
+                envReady: "Pi Browser 已就绪",
+                envOutside: "请在 Pi Browser 中打开以使用 Pi SDK",
+                overviewTitle: "分布式云替代方案（AWS / DO / Hetzner）",
+                overviewFlows: "U2A 租用算力 • A2U 节点奖励",
+                overviewDesc: "无需银行卡即可使用 Pi 租用 VPS 实例，或在独立分布式节点上共享闲置硬件并查看实时 CPU/内存遥测。",
+                domainKicker: "域名认领与绑定状态",
+                domainPendingBadge: "等待 5 位 KYC 先锋",
+                domainReachedBadge: "已记录 5+ 位先锋检查点",
+                domainDesc: '临时认领域名与效用核验截止日期：<strong class="text-purple-200">2026年12月19日</strong>。关联的 Pi 应用须完成设置清单、吸引至少 <strong class="text-white">5 位通过 KYC 的独立先锋</strong>参与，并提供真实效用。',
+                lblChecklist: "设置清单",
+                valChecklist: "认证与 SDK 就绪",
+                lblKyc: "KYC 先锋",
+                loggedSuffix: "已记录",
+                lblUtility: "效用与隐私",
+                valUtility: "DePIN + 隐私政策",
+                domainNoteDefault: "请在 Pi Browser 中登录以记录您的域名就绪会话。",
+                domainNoteNeedLogin: "请先使用 Pi 登录以便记录您的用户名。",
+                domainNoteReached: (n, list) => `已记录 ${n} 个独立会话（${list}）。可在 Pi Browser 中提交域名认领。`,
+                logVisitBtn: "记录先锋访问",
+                tabMkt: "VPS 算力池",
+                tabProv: "节点提供方",
+                tabDash: "监控面板",
+                tabArch: "Pi Next 优势",
+                mktTitle: "租用去中心化 VPS（U2A 支付）",
+                mktSub: "使用 Pi 支付 • 无需银行卡",
+                nanoTag: "机器人与网站",
+                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • 分布式节点",
+                proTag: "算力与数据",
+                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • 高吞吐节点",
+                cycle: "/ 周期",
+                rentBtn: "使用 Pi 租用",
+                provTitle: "硬件提供方门户（支持 A2U）",
+                provBadge: "赚取 Pi",
+                provDesc: "将闲置电脑、服务器或备用算力接入分布式 Pi 节点，并追踪 A2U 奖励资格。",
+                provLblAlias: "节点标识",
+                provPlaceholder: "例如 pispace-node-sg-01",
+                provLblVcpu: "分配 vCPU",
+                provLblRam: "分配内存 RAM",
+                provSubmit: "注册闲置硬件节点",
+                provFeedback: (alias, vcpu, ram, owner) => `节点“${alias}”（${vcpu} vCPU，${ram} GB RAM）已注册用于 A2U 奖励追踪（${owner}）。`,
+                dashTitle: "在线服务器与遥测",
+                activeSuffix: "运行中",
+                dashEmptyTitle: "暂无活跃节点或 VPS 实例",
+                dashEmptySub: "在“VPS 算力池”租用服务器或在“节点提供方”注册硬件，即可查看实时 CPU 与内存遥测。",
+                archTitle: "为什么 pispace 契合 Pi Next？",
+                archB1: '<strong class="text-white">真实 DePIN 效用：</strong> 为网站、机器人与数据处理提供分布式算力与 VPS，使用 Pi 结算。',
+                archB2: '<strong class="text-white">解决传统云痛点：</strong> 打破中心化垄断、高昂法币门槛与闲置硬件浪费。',
+                archB3: '<strong class="text-white">开发者与主网就绪：</strong> 集成 Pi 认证、U2A/A2U 支付流程及 pispace.pi 域名绑定。',
+                footerBrand: "pispace • Pi 去中心化云",
+                footerPolicy: "隐私政策",
+                authAuthenticating: "正在认证...",
+                authTapToLogin: "点击登录",
+                authFailed: "认证失败",
+                authOpenPi: "在 Pi Browser 打开",
+                authInitErr: "初始化错误",
+                authHi: (u) => `你好，${u}`,
+                alertNeedLogin: "请先登录您的 Pi 账户。",
+                alertOutsidePi: "Pi 支付接口仅可在 Pi Browser 内使用。",
+                alertApproveErr: "支付批准出错。",
+                alertCompleteErr: (msg) => "完成支付出错：" + msg,
+                alertPaymentOk: "U2A 支付成功！VPS 节点已分配。",
+                alertCancelled: "支付已取消。",
+                alertPaymentErr: "支付出错。",
+                cardProviderBadge: "A2U 就绪",
+                cardProviderRole: (owner) => `运营方：${owner} • 贡献闲置算力`,
+                cardRentedBadge: "运行中 (U2A)",
+                cardRentedRole: (user) => `租用者：@${user}`,
+                cpuLbl: "CPU 遥测：",
+                ramLbl: "内存遥测："
+            },
+            ru: {
+                dir: "ltr",
+                langAttr: "ru",
+                badgeNetwork: "DePIN • Сеть Pi",
+                tagline: "Децентрализованный маркетплейс VPS и вычислений на базе распределённых узлов и платежей Pi.",
+                loginBtn: "Войти через Pi",
+                langLabel: "Язык:",
+                walletDisconnected: "Кошелёк: не подключён",
+                walletPrefix: "Кошелёк:",
+                walletSdkActive: "Pi SDK активен",
+                envChecking: "Проверка Pi Browser...",
+                envReady: "Pi Browser готов",
+                envOutside: "Откройте в Pi Browser для работы Pi SDK",
+                overviewTitle: "Децентрализованная альтернатива облакам (AWS / DO / Hetzner)",
+                overviewFlows: "Аренда U2A • Награды узлам A2U",
+                overviewDesc: "Арендуйте VPS за Pi без банковских карт или монетизируйте простаивающее железо в сети узлов с живой телеметрией CPU и RAM.",
+                domainKicker: "Статус клейма и привязки домена",
+                domainPendingBadge: "Ожидается 5 KYC-пионеров",
+                domainReachedBadge: "Зафиксировано 5+ сессий пионеров",
+                domainDesc: 'Крайний срок предварительного клейма домена и проверки полезности: <strong class="text-purple-200">19 декабря 2026</strong>. Приложение должно завершить чек-лист, привлечь минимум <strong class="text-white">5 уникальных пионеров с KYC</strong> и обеспечивать реальную пользу.',
+                lblChecklist: "Чек-лист настройки",
+                valChecklist: "Авторизация и SDK готовы",
+                lblKyc: "Пионеры с KYC",
+                loggedSuffix: "зафиксировано",
+                lblUtility: "Польза и политика",
+                valUtility: "DePIN + Политика",
+                domainNoteDefault: "Войдите в Pi Browser, чтобы зафиксировать сессию для готовности домена.",
+                domainNoteNeedLogin: "Сначала войдите через Pi, чтобы сохранить имя пользователя.",
+                domainNoteReached: (n, list) => `Зафиксировано уникальных сессий: ${n} (${list}). Можно отправить клейм домена в Pi Browser.`,
+                logVisitBtn: "Отметить визит пионера",
+                tabMkt: "Пул VPS",
+                tabProv: "Провайдер",
+                tabDash: "Мониторинг",
+                tabArch: "Зачем Pi Next",
+                mktTitle: "Аренда децентрализованного VPS (оплата U2A)",
+                mktSub: "Оплата в Pi • Без банковской карты",
+                nanoTag: "Боты и сайты",
+                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • Распределённый узел",
+                proTag: "Вычисления и данные",
+                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • Высокая пропускная способность",
+                cycle: "/ цикл",
+                rentBtn: "Арендовать за Pi",
+                provTitle: "Портал поставщика железа (готово к A2U)",
+                provBadge: "Заработок Pi",
+                provDesc: "Подключайте простаивающие ПК, серверы или свободные мощности к сети узлов Pi и отслеживайте награды A2U.",
+                provLblAlias: "Идентификатор узла",
+                provPlaceholder: "напр. pispace-node-eu-01",
+                provLblVcpu: "Выделено vCPU",
+                provLblRam: "Выделено RAM",
+                provSubmit: "Зарегистрировать узел железа",
+                provFeedback: (alias, vcpu, ram, owner) => `Узел «${alias}» (${vcpu} vCPU, ${ram} GB RAM) зарегистрирован для учёта наград A2U (${owner}).`,
+                dashTitle: "Активные серверы и телеметрия",
+                activeSuffix: "активно",
+                dashEmptyTitle: "Пока нет активных узлов или VPS",
+                dashEmptySub: "Арендуйте VPS в «Пул VPS» или зарегистрируйте узел в «Провайдер», чтобы видеть телеметрию CPU и RAM.",
+                archTitle: "Почему pispace подходит для Pi Next?",
+                archB1: '<strong class="text-white">Реальная польза DePIN:</strong> распределённые вычисления и VPS для сайтов, ботов и задач данных за Pi.',
+                archB2: '<strong class="text-white">Решение проблем облаков:</strong> снижение монополизации, барьеров карт и простоя оборудования.',
+                archB3: '<strong class="text-white">Готовность к Mainnet:</strong> авторизация Pi, потоки U2A/A2U и привязка домена pispace.pi.',
+                footerBrand: "pispace • Децентрализованное облако на Pi",
+                footerPolicy: "Политика конфиденциальности",
+                authAuthenticating: "Авторизация...",
+                authTapToLogin: "Нажмите для входа",
+                authFailed: "Ошибка входа",
+                authOpenPi: "Откройте в Pi Browser",
+                authInitErr: "Ошибка инициализации",
+                authHi: (u) => `Привет, ${u}`,
+                alertNeedLogin: "Сначала войдите в аккаунт Pi.",
+                alertOutsidePi: "Платёжное API Pi доступно только внутри Pi Browser.",
+                alertApproveErr: "Ошибка подтверждения платежа.",
+                alertCompleteErr: (msg) => "Ошибка завершения платежа: " + msg,
+                alertPaymentOk: "Платёж U2A прошёл успешно! Ресурс VPS выделен.",
+                alertCancelled: "Платёж отменён.",
+                alertPaymentErr: "Ошибка при оплате.",
+                cardProviderBadge: "Готово к A2U",
+                cardProviderRole: (owner) => `Оператор: ${owner} • Предоставление свободных мощностей`,
+                cardRentedBadge: "Работает (U2A)",
+                cardRentedRole: (user) => `Арендовал @${user}`,
+                cpuLbl: "Телеметрия CPU:",
+                ramLbl: "Телеметрия RAM:"
+            }
+        };
+
+        let currentLang = "en";
         let activeCount = 0;
         let loggedPioneers = [];
+        let isPiBrowserReady = false;
+        let currentWalletDisplay = null;
+
+        function t(key, ...args) {
+            const pack = I18N[currentLang] || I18N.en;
+            const val = pack[key] !== undefined ? pack[key] : I18N.en[key];
+            return typeof val === "function" ? val(...args) : val;
+        }
+
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            const pack = I18N[lang];
+
+            document.documentElement.lang = pack.langAttr;
+            document.documentElement.dir = pack.dir;
+
+            ["en", "ar", "zh", "ru"].forEach((code) => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (!btn) return;
+                if (code === lang) {
+                    btn.className = "text-[11px] px-2.5 py-1 rounded-md font-semibold bg-purple-600 text-white transition";
+                } else {
+                    btn.className = "text-[11px] px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+                }
+            });
+
+            document.getElementById("badge-network").innerText = t("badgeNetwork");
+            document.getElementById("header-tagline").innerText = t("tagline");
+            document.getElementById("login-btn").innerText = t("loginBtn");
+            document.getElementById("lang-label").innerText = t("langLabel");
+
+            const walletEl = document.getElementById("wallet-preview");
+            if (currentWalletDisplay) {
+                walletEl.innerText = `${t("walletPrefix")} ${currentWalletDisplay}`;
+            } else {
+                walletEl.innerText = t("walletDisconnected");
+            }
+
+            const envEl = document.getElementById("env-badge");
+            if (isPiBrowserReady) {
+                envEl.innerText = t("envReady");
+            } else {
+                envEl.innerText = t("envOutside");
+            }
+
+            document.getElementById("overview-title").innerText = t("overviewTitle");
+            document.getElementById("overview-flows").innerText = t("overviewFlows");
+            document.getElementById("overview-desc").innerText = t("overviewDesc");
+
+            document.getElementById("domain-kicker").innerText = t("domainKicker");
+            document.getElementById("domain-desc").innerHTML = t("domainDesc");
+            document.getElementById("domain-lbl-checklist").innerText = t("lblChecklist");
+            document.getElementById("domain-val-checklist").innerText = t("valChecklist");
+            document.getElementById("domain-lbl-kyc").innerText = t("lblKyc");
+            document.getElementById("domain-lbl-utility").innerText = t("lblUtility");
+            document.getElementById("domain-val-utility").innerText = t("valUtility");
+            document.getElementById("record-kyc-btn").innerText = t("logVisitBtn");
+
+            document.getElementById("tab-btn-marketplace").innerText = t("tabMkt");
+            document.getElementById("tab-btn-provider").innerText = t("tabProv");
+            document.getElementById("tab-btn-dashboard").innerText = t("tabDash");
+            document.getElementById("tab-btn-architecture").innerText = t("tabArch");
+
+            document.getElementById("mkt-title").innerText = t("mktTitle");
+            document.getElementById("mkt-sub").innerText = t("mktSub");
+            document.getElementById("nano-tag").innerText = t("nanoTag");
+            document.getElementById("nano-specs").innerText = t("nanoSpecs");
+            document.getElementById("pro-tag").innerText = t("proTag");
+            document.getElementById("pro-specs").innerText = t("proSpecs");
+            document.getElementById("cycle-nano").innerText = t("cycle");
+            document.getElementById("cycle-pro").innerText = t("cycle");
+            document.querySelectorAll(".rent-btn").forEach((b) => {
+                b.innerText = t("rentBtn");
+            });
+
+            document.getElementById("prov-title").innerText = t("provTitle");
+            document.getElementById("prov-badge").innerText = t("provBadge");
+            document.getElementById("prov-desc").innerText = t("provDesc");
+            document.getElementById("prov-lbl-alias").innerText = t("provLblAlias");
+            document.getElementById("node-alias").placeholder = t("provPlaceholder");
+            document.getElementById("prov-lbl-vcpu").innerText = t("provLblVcpu");
+            document.getElementById("prov-lbl-ram").innerText = t("provLblRam");
+            document.getElementById("prov-submit-btn").innerText = t("provSubmit");
+
+            document.getElementById("dash-title").innerText = t("dashTitle");
+            updateAllocationCounter();
+            const emptyTitle = document.getElementById("dash-empty-title");
+            const emptySub = document.getElementById("dash-empty-sub");
+            if (emptyTitle) emptyTitle.innerText = t("dashEmptyTitle");
+            if (emptySub) emptySub.innerText = t("dashEmptySub");
+
+            document.getElementById("arch-title").innerText = t("archTitle");
+            document.getElementById("arch-b1").innerHTML = t("archB1");
+            document.getElementById("arch-b2").innerHTML = t("archB2");
+            document.getElementById("arch-b3").innerHTML = t("archB3");
+
+            document.getElementById("footer-brand").innerText = t("footerBrand");
+            document.getElementById("footer-policy").innerText = t("footerPolicy");
+
+            const authStatusEl = document.getElementById("auth-status");
+            if (window.piUser && window.piUser.username) {
+                authStatusEl.innerText = t("authHi", window.piUser.username);
+            } else if (!document.getElementById("login-btn").classList.contains("hidden")) {
+                authStatusEl.innerText = isPiBrowserReady ? t("authTapToLogin") : t("authOpenPi");
+            } else {
+                authStatusEl.innerText = t("authAuthenticating");
+            }
+
+            refreshDomainStatusUI();
+        }
 
         function updateAllocationCounter() {
-            document.getElementById('allocation-count').innerText = `${activeCount} active`;
+            document.getElementById('allocation-count').innerText = `${activeCount} ${t("activeSuffix")}`;
         }
 
         function refreshDomainStatusUI() {
@@ -266,23 +716,26 @@
             const badgeEl = document.getElementById('domain-claim-badge');
             const noteEl = document.getElementById('domain-visit-note');
 
-            progressEl.innerText = `${count} / 5 Logged`;
+            progressEl.innerText = `${count} / 5 ${t("loggedSuffix")}`;
             if (count >= 5) {
                 progressEl.className = "text-emerald-300 font-semibold mt-0.5";
                 badgeEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold";
-                badgeEl.innerText = "5+ Pioneer Checkpoints Reached";
-                noteEl.innerText = `Recorded ${count} unique sessions (${loggedPioneers.join(", ")}). Ready to submit domain claim in Pi Browser.`;
+                badgeEl.innerText = t("domainReachedBadge");
+                noteEl.innerText = t("domainNoteReached", count, loggedPioneers.join(", "));
             } else {
                 progressEl.className = "text-amber-300 font-semibold mt-0.5";
                 badgeEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold";
-                badgeEl.innerText = "Pending 5 KYC Pioneers";
+                badgeEl.innerText = t("domainPendingBadge");
+                if (!window.piUser) {
+                    noteEl.innerText = t("domainNoteDefault");
+                }
             }
         }
 
         function recordPioneerEngagement() {
             const noteEl = document.getElementById('domain-visit-note');
             if (!window.piUser || !window.piUser.username) {
-                noteEl.innerText = "Sign in with Pi first so your username can be logged.";
+                noteEl.innerText = t("domainNoteNeedLogin");
                 authenticateUser();
                 return;
             }
@@ -301,8 +754,8 @@
             statusEl.classList.add(colorClass);
         }
 
-        function showLoginBtn(msg = "Tap to Login") {
-            setStatus(msg, 'bg-red-800');
+        function showLoginBtn(msgKey = "authTapToLogin") {
+            setStatus(t(msgKey), 'bg-red-800');
             document.getElementById('login-btn').classList.remove('hidden');
         }
 
@@ -310,38 +763,41 @@
             const envEl = document.getElementById('env-badge');
             const ua = navigator.userAgent || "";
             if (/PiBrowser/i.test(ua) || typeof Pi !== 'undefined') {
-                envEl.innerText = "Pi Browser Ready";
+                isPiBrowserReady = true;
+                envEl.innerText = t("envReady");
                 envEl.className = "text-emerald-400";
             } else {
-                envEl.innerText = "Open in Pi Browser for Pi SDK";
+                isPiBrowserReady = false;
+                envEl.innerText = t("envOutside");
                 envEl.className = "text-amber-300";
             }
         }
 
         async function initPi() {
+            setLanguage(currentLang);
             detectEnvironment();
 
             if (typeof Pi === 'undefined') {
-                showLoginBtn("Open in Pi Browser");
+                showLoginBtn("authOpenPi");
                 return;
             }
 
             try {
                 await Pi.init({ version: "2.0", sandbox: false });
                 const authTimeout = setTimeout(() => {
-                    if (document.getElementById('auth-status').innerText === "Authenticating...") {
-                        showLoginBtn("Tap to Login");
+                    if (!window.piUser) {
+                        showLoginBtn("authTapToLogin");
                     }
                 }, 20000);
 
                 authenticateUser(authTimeout);
             } catch (e) {
-                showLoginBtn("Init Error");
+                showLoginBtn("authInitErr");
             }
         }
 
         async function authenticateUser(authTimeout) {
-            setStatus("Authenticating...", 'bg-purple-900');
+            setStatus(t("authAuthenticating"), 'bg-purple-900');
             document.getElementById('login-btn').classList.add('hidden');
 
             try {
@@ -359,13 +815,13 @@
                     window.piUser = data;
                     window.piAuth = auth;
 
-                    const walletAddr = auth.user?.wallet_address || data.wallet_address || "Pi SDK Active";
-                    const shortWallet = walletAddr.length > 16
+                    const walletAddr = auth.user?.wallet_address || data.wallet_address || t("walletSdkActive");
+                    currentWalletDisplay = walletAddr.length > 16
                         ? `${walletAddr.slice(0, 6)}...${walletAddr.slice(-6)}`
                         : walletAddr;
 
-                    document.getElementById('wallet-preview').innerText = `Wallet: ${shortWallet}`;
-                    setStatus(`Hi, ${data.username}`, 'bg-green-800');
+                    document.getElementById('wallet-preview').innerText = `${t("walletPrefix")} ${currentWalletDisplay}`;
+                    setStatus(t("authHi", data.username), 'bg-green-800');
                     document.getElementById('login-btn').classList.add('hidden');
 
                     const uname = `@${data.username}`;
@@ -374,11 +830,11 @@
                     }
                     refreshDomainStatusUI();
                 } else {
-                    showLoginBtn("Auth Failed");
+                    showLoginBtn("authFailed");
                 }
             } catch (error) {
                 if (authTimeout) clearTimeout(authTimeout);
-                showLoginBtn("Tap to Login");
+                showLoginBtn("authTapToLogin");
             }
         }
 
@@ -421,11 +877,11 @@
                 <p class="text-xs text-slate-300 mb-2.5">${roleText}</p>
                 <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-900/80 border border-slate-800 rounded-lg p-2.5 mb-2">
                     <div>
-                        <span class="text-slate-400">CPU Telemetry:</span>
+                        <span class="text-slate-400">${t("cpuLbl")}</span>
                         <span class="text-purple-200 font-semibold">${cpuLoad}% / ${vcpuCap} vCPU</span>
                     </div>
                     <div>
-                        <span class="text-slate-400">RAM Telemetry:</span>
+                        <span class="text-slate-400">${t("ramLbl")}</span>
                         <span class="text-sky-200 font-semibold">${ramUsed} / ${ramCap} GB</span>
                     </div>
                 </div>
@@ -443,12 +899,12 @@
 
             const feedback = document.getElementById('provider-feedback');
             feedback.classList.remove('hidden');
-            feedback.innerText = `Node "${alias}" (${vcpu} vCPU, ${ram} GB RAM) registered for A2U reward tracking (${owner}).`;
+            feedback.innerText = t("provFeedback", alias, vcpu, ram, owner);
 
             appendTelemetryCard(
-                `Provider Node: ${alias}`,
-                "A2U Ready",
-                `Operator: ${owner} • Contributing idle compute capacity`,
+                `${alias}`,
+                t("cardProviderBadge"),
+                t("cardProviderRole", owner),
                 vcpu,
                 ram,
                 `Pool Endpoint: node://${alias}.pispace.pinet`
@@ -457,13 +913,13 @@
 
         async function deployServer(tierName, amount, vcpu, ram) {
             if (!window.piUser) {
-                alert("Please sign in with your Pi account first.");
+                alert(t("alertNeedLogin"));
                 authenticateUser();
                 return;
             }
 
             if (typeof Pi === 'undefined' || typeof Pi.createPayment !== 'function') {
-                alert("Pi payment API is unavailable outside Pi Browser.");
+                alert(t("alertOutsidePi"));
                 return;
             }
 
@@ -482,7 +938,7 @@
                             });
                             if (!res.ok) throw new Error("Approval failed");
                         } catch (e) {
-                            alert("Payment approval error.");
+                            alert(t("alertApproveErr"));
                         }
                     },
                     onReadyForServerCompletion: async (paymentId, txid) => {
@@ -501,25 +957,25 @@
                                 throw new Error(errorMsg);
                             }
 
-                            alert("U2A Payment Successful! VPS node allocated.");
+                            alert(t("alertPaymentOk"));
                             appendTelemetryCard(
                                 `${tierName} (${amount} Pi)`,
-                                "Running (U2A)",
-                                `Rented by @${window.piUser.username}`,
+                                t("cardRentedBadge"),
+                                t("cardRentedRole", window.piUser.username),
                                 vcpu,
                                 ram,
                                 `TXID: ${txid.slice(0, 14)}...`
                             );
                             switchTab('dashboard');
                         } catch (e) {
-                            alert("Completion Error: " + e.message);
+                            alert(t("alertCompleteErr", e.message));
                         }
                     },
                     onCancel: () => {
-                        alert("Payment cancelled.");
+                        alert(t("alertCancelled"));
                     },
                     onError: () => {
-                        alert("Payment error.");
+                        alert(t("alertPaymentErr"));
                     }
                 });
             } catch (error) {
