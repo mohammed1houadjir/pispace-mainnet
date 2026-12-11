@@ -45,6 +45,12 @@
         <div class="flex justify-between items-start gap-3">
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
+                    <svg class="w-6 h-6 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+                        <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+                        <circle cx="7" cy="7" r="1" fill="currentColor"></circle>
+                        <circle cx="7" cy="17" r="1" fill="currentColor"></circle>
+                    </svg>
                     <h1 class="text-2xl font-bold tracking-tight text-purple-300">pispace</h1>
                     <span id="badge-network" class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
                         DePIN • Pi Network
@@ -59,7 +65,7 @@
                 <span id="auth-status" class="text-xs bg-purple-900/90 text-purple-100 px-2.5 py-1 rounded-md font-medium">
                     Authenticating...
                 </span>
-                <button id="login-btn" onclick="authenticateUser()" class="hidden text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1 rounded-md font-bold transition">
+                <button type="button" id="login-btn" onclick="authenticateUser()" class="hidden text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1 rounded-md font-bold transition">
                     Login with Pi
                 </button>
             </div>
@@ -82,23 +88,63 @@
         </div>
     </header>
 
-    <!-- Project Overview & Pi Next Value Summary -->
-    <section class="glass-card p-3.5 mb-4 text-xs text-slate-300 leading-relaxed">
-        <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
-            <span id="overview-title" class="font-bold text-purple-300">Distributed Cloud Alternative (AWS / DO / Hetzner)</span>
-            <span id="overview-flows" class="text-[11px] text-emerald-300 font-semibold">U2A Buyer Rental • A2U Provider Rewards</span>
+    <!-- Live Compute Power & Capacity Bar -->
+    <section id="live-compute-bar" class="glass-card p-4 mb-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 12h4l3-7 4 14 3-7h4"></path>
+                </svg>
+                <div>
+                    <span id="cap-kicker" class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Live Network Compute Pool</span>
+                    <h2 id="cap-title" class="text-sm sm:text-base font-bold text-white">Available Compute Power</h2>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="cap-live-dot" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-semibold">
+                    ● Live Telemetry
+                </span>
+                <button type="button" id="boost-cap-btn" onclick="boostNetworkCapacity()" class="inline-flex items-center gap-1 text-[11px] bg-slate-800 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/30 px-2.5 py-1 rounded-lg font-semibold transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span id="boost-btn-text">+ Add Compute</span>
+                </button>
+            </div>
         </div>
-        <p id="overview-desc" class="text-slate-400">
-            Rent VPS instances with Pi without fiat/credit cards, or monetize idle hardware across independent distributed nodes with live CPU/RAM telemetry.
-        </p>
+
+        <div class="grid grid-cols-3 gap-2 text-[11px] mb-2.5">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
+                <div id="cap-lbl-vcpu" class="text-slate-400">Available vCPU</div>
+                <div id="cap-val-vcpu" class="text-sm font-bold text-purple-300 mt-0.5">128 vCPU</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
+                <div id="cap-lbl-ram" class="text-slate-400">Available RAM</div>
+                <div id="cap-val-ram" class="text-sm font-bold text-sky-300 mt-0.5">512 GB</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
+                <div id="cap-lbl-util" class="text-slate-400">Pool Load</div>
+                <div id="cap-val-util" class="text-sm font-bold text-emerald-300 mt-0.5">34%</div>
+            </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="cap-progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-emerald-400 transition-all duration-500" style="width: 34%;"></div>
+        </div>
     </section>
 
     <!-- Domain Linking Status Section -->
     <section id="domain-status-section" class="accent-card p-4 mb-4">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-            <div>
-                <span id="domain-kicker" class="text-[10px] uppercase tracking-wider text-purple-300 font-semibold">Domain Claim &amp; Linking Status</span>
-                <h2 class="text-sm sm:text-base font-bold text-white">pispace.pi ↔ pispace-mainnet.vercel.app</h2>
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"></path>
+                </svg>
+                <div>
+                    <span id="domain-kicker" class="text-[10px] uppercase tracking-wider text-purple-300 font-semibold">Domain Claim &amp; Linking Status</span>
+                    <h2 class="text-sm sm:text-base font-bold text-white">pispace.pi ↔ pispace-mainnet.vercel.app</h2>
+                </div>
             </div>
             <span id="domain-claim-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold">
                 Pending 5 KYC Pioneers
@@ -137,7 +183,7 @@
     <!-- Navigation Tabs -->
     <nav class="grid grid-cols-4 gap-1.5 mb-5 text-xs font-semibold">
         <button type="button" id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
-            VPS Pool
+            Compute Plans
         </button>
         <button type="button" id="tab-btn-provider" onclick="switchTab('provider')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
             Provider
@@ -150,40 +196,26 @@
         </button>
     </nav>
 
-    <!-- Tab 1: Decentralized VPS Marketplace (U2A) -->
+    <!-- Tab 1: Decentralized VPS Marketplace & Subscriptions (U2A) -->
     <section id="marketplace" class="space-y-3.5">
-        <div class="flex justify-between items-center">
-            <h2 id="mkt-title" class="text-base font-bold text-slate-100">Rent Decentralized VPS (U2A Payment)</h2>
-            <span id="mkt-sub" class="text-[11px] text-slate-400">Pay in Pi • No Card Required</span>
+        <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+                <h2 id="mkt-title" class="text-base font-bold text-slate-100">Compute Plans &amp; Subscriptions</h2>
+                <p id="mkt-sub" class="text-[11px] text-slate-400">Pay in Pi • Monthly or Yearly Billing</p>
+            </div>
+
+            <!-- Billing Cycle Toggle: Monthly vs Yearly -->
+            <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1 text-xs font-semibold">
+                <button type="button" id="billing-monthly-btn" onclick="setBillingCycle('monthly')" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white transition">
+                    Monthly
+                </button>
+                <button type="button" id="billing-yearly-btn" onclick="setBillingCycle('yearly')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
+                    Yearly (-20%)
+                </button>
+            </div>
         </div>
 
-        <div class="glass-card p-4 flex justify-between items-center gap-3">
-            <div>
-                <div class="flex items-center gap-2">
-                    <h3 class="font-bold text-purple-300 text-sm sm:text-base">Nano VPS</h3>
-                    <span id="nano-tag" class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Bots &amp; Web</span>
-                </div>
-                <p id="nano-specs" class="text-xs text-slate-400 mt-1">2 vCPU • 4GB RAM • 50GB NVMe • Distributed Node</p>
-                <p class="text-sm font-bold text-white mt-2">10 Pi <span id="cycle-nano" class="text-xs font-normal text-slate-400">/ cycle</span></p>
-            </div>
-            <button type="button" onclick="deployServer('Nano VPS', 10, 2, 4)" class="btn-primary rent-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
-                Rent with Pi
-            </button>
-        </div>
-
-        <div class="accent-card p-4 flex justify-between items-center gap-3">
-            <div>
-                <div class="flex items-center gap-2">
-                    <h3 class="font-bold text-purple-200 text-sm sm:text-base">Pro VPS</h3>
-                    <span id="pro-tag" class="text-[10px] bg-purple-500/30 text-purple-100 px-2 py-0.5 rounded">Compute &amp; Data</span>
-                </div>
-                <p id="pro-specs" class="text-xs text-slate-300/90 mt-1">4 vCPU • 16GB RAM • 200GB NVMe • High-Throughput Node</p>
-                <p class="text-sm font-bold text-white mt-2">35 Pi <span id="cycle-pro" class="text-xs font-normal text-slate-300">/ cycle</span></p>
-            </div>
-            <button type="button" onclick="deployServer('Pro VPS', 35, 4, 16)" class="btn-primary rent-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
-                Rent with Pi
-            </button>
-        </div>
+        <div id="plans-container" class="space-y-3"></div>
     </section>
 
     <!-- Tab 2: Node Provider Portal (Idle Hardware & A2U Rewards) -->
@@ -194,7 +226,7 @@
                 <span id="prov-badge" class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">Earn Pi</span>
             </div>
             <p id="prov-desc" class="text-xs text-slate-400 mb-4 leading-relaxed">
-                Turn idle PCs, servers, or spare compute capacity into distributed Pi nodes and track A2U reward eligibility.
+                Contribute idle hardware to expand live pool capacity and track A2U reward eligibility.
             </p>
 
             <div class="space-y-3 mb-4">
@@ -209,6 +241,7 @@
                             <option value="2">2 vCPU</option>
                             <option value="4" selected>4 vCPU</option>
                             <option value="8">8 vCPU</option>
+                            <option value="16">16 vCPU</option>
                         </select>
                     </div>
                     <div>
@@ -217,6 +250,7 @@
                             <option value="4">4 GB RAM</option>
                             <option value="16" selected>16 GB RAM</option>
                             <option value="32">32 GB RAM</option>
+                            <option value="64">64 GB RAM</option>
                         </select>
                     </div>
                 </div>
@@ -230,17 +264,47 @@
         </div>
     </section>
 
-    <!-- Tab 3: Live Dashboard & Telemetry -->
+    <!-- Tab 3: Live Dashboard & Telemetry + Access Key Generator -->
     <section id="dashboard" class="hidden space-y-3.5">
         <div class="flex justify-between items-center">
             <h2 id="dash-title" class="text-base font-bold text-slate-100">Live Servers &amp; Telemetry</h2>
             <span id="allocation-count" class="text-xs text-purple-300 font-semibold">0 active</span>
         </div>
 
+        <!-- Node Access Password Generator (inspired by VPS client area tools) -->
+        <div class="glass-card p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                    </svg>
+                    <h3 id="pwd-gen-title" class="text-xs sm:text-sm font-bold text-purple-200">Generate Node Access Secret</h3>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <label id="pwd-len-label" for="pwd-length">Len:</label>
+                    <input id="pwd-length" type="number" min="12" max="64" value="18" class="w-14 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-xs text-white text-center">
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <input id="pwd-output" type="text" readonly value="" placeholder="Click Generate" class="flex-1 bg-slate-950/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-emerald-300">
+                <button type="button" id="pwd-gen-btn" onclick="generateNodePassword()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg font-semibold transition">
+                    Generate
+                </button>
+                <button type="button" id="pwd-copy-btn" onclick="copyNodePassword()" class="inline-flex items-center gap-1 text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg font-semibold transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="pwd-copy-label">Copy</span>
+                </button>
+            </div>
+        </div>
+
         <div id="deployedInstances" class="space-y-3">
             <div id="dash-empty-card" class="glass-card p-6 text-center">
                 <p id="dash-empty-title" class="text-sm text-slate-300 font-medium">No active nodes or VPS instances yet</p>
-                <p id="dash-empty-sub" class="text-xs text-slate-400 mt-1">Rent a VPS under VPS Pool or register hardware under Provider to inspect live CPU &amp; RAM telemetry.</p>
+                <p id="dash-empty-sub" class="text-xs text-slate-400 mt-1">Subscribe to a compute plan or register a hardware node to inspect live CPU &amp; RAM telemetry.</p>
             </div>
         </div>
     </section>
@@ -264,6 +328,57 @@
     </footer>
 
     <script>
+        const COMPUTE_PLANS = [
+            {
+                id: "nano",
+                categoryIcon: "cpu",
+                name: { en: "Nano Edge Node", ar: "عقدة نانو الطرفية", zh: "Nano 边缘节点", ru: "Nano Edge-узел" },
+                tag: { en: "Bots & Web", ar: "بوتات ومواقع", zh: "机器人与网站", ru: "Боты и сайты" },
+                vcpu: 2,
+                ram: 4,
+                nvme: "50GB NVMe",
+                monthlyPi: 10,
+                yearlyPi: 96,
+                featured: false
+            },
+            {
+                id: "dev",
+                categoryIcon: "terminal",
+                name: { en: "Dev Compute VPS", ar: "سيرفر مطورين Dev", zh: "Dev 开发计算 VPS", ru: "Dev Compute VPS" },
+                tag: { en: "APIs & Workers", ar: "واجهات وأتمتة", zh: "API 与任务", ru: "API и воркеры" },
+                vcpu: 4,
+                ram: 8,
+                nvme: "120GB NVMe",
+                monthlyPi: 20,
+                yearlyPi: 192,
+                featured: false
+            },
+            {
+                id: "pro",
+                categoryIcon: "zap",
+                name: { en: "Pro AI & Data Node", ar: "عقدة Pro للبيانات والذكاء", zh: "Pro AI 与数据节点", ru: "Pro AI и данные" },
+                tag: { en: "High Compute", ar: "حوسبة عالية", zh: "高性能算力", ru: "Высокая мощность" },
+                vcpu: 8,
+                ram: 16,
+                nvme: "250GB NVMe",
+                monthlyPi: 35,
+                yearlyPi: 336,
+                featured: true
+            },
+            {
+                id: "cluster",
+                categoryIcon: "layers",
+                name: { en: "Cluster Dedicated Pool", ar: "مجموعة مخصصة Cluster", zh: "Cluster 专属集群", ru: "Cluster выделенный пул" },
+                tag: { en: "Multi-Node", ar: "متعدد العُقد", zh: "多节点集群", ru: "Мультиузел" },
+                vcpu: 16,
+                ram: 64,
+                nvme: "1TB NVMe",
+                monthlyPi: 80,
+                yearlyPi: 768,
+                featured: false
+            }
+        ];
+
         const I18N = {
             en: {
                 dir: "ltr",
@@ -278,9 +393,13 @@
                 envChecking: "Checking Pi Browser...",
                 envReady: "Pi Browser Ready",
                 envOutside: "Open in Pi Browser for Pi SDK",
-                overviewTitle: "Distributed Cloud Alternative (AWS / DO / Hetzner)",
-                overviewFlows: "U2A Buyer Rental • A2U Provider Rewards",
-                overviewDesc: "Rent VPS instances with Pi without fiat/credit cards, or monetize idle hardware across independent distributed nodes with live CPU/RAM telemetry.",
+                capKicker: "Live Network Compute Pool",
+                capTitle: "Available Compute Power",
+                capLiveDot: "● Live Telemetry",
+                boostBtn: "+ Add Compute",
+                capLblVcpu: "Available vCPU",
+                capLblRam: "Available RAM",
+                capLblUtil: "Pool Load",
                 domainKicker: "Domain Claim & Linking Status",
                 domainPendingBadge: "Pending 5 KYC Pioneers",
                 domainReachedBadge: "5+ Pioneer Checkpoints Reached",
@@ -295,31 +414,35 @@
                 domainNoteNeedLogin: "Sign in with Pi first so your username can be logged.",
                 domainNoteReached: (n, list) => `Recorded ${n} unique sessions (${list}). Ready to submit domain claim in Pi Browser.`,
                 logVisitBtn: "Log Pioneer Visit",
-                tabMkt: "VPS Pool",
+                tabMkt: "Compute Plans",
                 tabProv: "Provider",
                 tabDash: "Dashboard",
                 tabArch: "Why Pi Next",
-                mktTitle: "Rent Decentralized VPS (U2A Payment)",
-                mktSub: "Pay in Pi • No Card Required",
-                nanoTag: "Bots & Web",
-                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • Distributed Node",
-                proTag: "Compute & Data",
-                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • High-Throughput Node",
-                cycle: "/ cycle",
-                rentBtn: "Rent with Pi",
+                mktTitle: "Compute Plans & Subscriptions",
+                mktSub: "Pay in Pi • Monthly or Yearly Billing",
+                billingMonthly: "Monthly",
+                billingYearly: "Yearly (-20%)",
+                perMonth: "/ mo",
+                perYear: "/ yr",
+                subscribeBtn: "Subscribe",
                 provTitle: "Hardware Provider Portal (A2U Ready)",
                 provBadge: "Earn Pi",
-                provDesc: "Turn idle PCs, servers, or spare compute capacity into distributed Pi nodes and track A2U reward eligibility.",
+                provDesc: "Contribute idle hardware to expand live pool capacity and track A2U reward eligibility.",
                 provLblAlias: "Node Identifier",
                 provPlaceholder: "e.g. pispace-node-eu-01",
                 provLblVcpu: "Allocated vCPU",
                 provLblRam: "Allocated RAM",
                 provSubmit: "Register Idle Hardware Node",
-                provFeedback: (alias, vcpu, ram, owner) => `Node "${alias}" (${vcpu} vCPU, ${ram} GB RAM) registered for A2U reward tracking (${owner}).`,
+                provFeedback: (alias, vcpu, ram, owner) => `Node "${alias}" (${vcpu} vCPU, ${ram} GB RAM) added to pool & A2U tracking (${owner}).`,
                 dashTitle: "Live Servers & Telemetry",
+                pwdGenTitle: "Generate Node Access Secret",
+                pwdLenLabel: "Len:",
+                pwdGenBtn: "Generate",
+                pwdCopyBtn: "Copy",
+                pwdCopiedBtn: "Copied",
                 activeSuffix: "active",
                 dashEmptyTitle: "No active nodes or VPS instances yet",
-                dashEmptySub: "Rent a VPS under VPS Pool or register hardware under Provider to inspect live CPU & RAM telemetry.",
+                dashEmptySub: "Subscribe to a compute plan or register a hardware node to inspect live CPU & RAM telemetry.",
                 archTitle: "Why pispace Fits Pi Next",
                 archB1: '<strong class="text-white">Real DePIN Utility:</strong> Distributed compute & VPS for websites, bots, and data workloads paid in Pi.',
                 archB2: '<strong class="text-white">Solves Cloud Barriers:</strong> Removes centralized monopolies, high fiat costs, and idle hardware waste.',
@@ -336,13 +459,13 @@
                 alertOutsidePi: "Pi payment API is unavailable outside Pi Browser.",
                 alertApproveErr: "Payment approval error.",
                 alertCompleteErr: (msg) => "Completion Error: " + msg,
-                alertPaymentOk: "U2A Payment Successful! VPS node allocated.",
+                alertPaymentOk: (plan, cycleLbl) => `Subscription active (${cycleLbl}): ${plan}!`,
                 alertCancelled: "Payment cancelled.",
                 alertPaymentErr: "Payment error.",
                 cardProviderBadge: "A2U Ready",
-                cardProviderRole: (owner) => `Operator: ${owner} • Contributing idle compute capacity`,
-                cardRentedBadge: "Running (U2A)",
-                cardRentedRole: (user) => `Rented by @${user}`,
+                cardProviderRole: (owner) => `Operator: ${owner} • Expanded pool capacity`,
+                cardSubBadge: (cycleLbl) => `Active (${cycleLbl})`,
+                cardSubRole: (user) => `Subscribed by @${user}`,
                 cpuLbl: "CPU Telemetry:",
                 ramLbl: "RAM Telemetry:"
             },
@@ -359,9 +482,13 @@
                 envChecking: "جارٍ فحص متصفح Pi...",
                 envReady: "متصفح Pi جاهز",
                 envOutside: "افتح داخل Pi Browser لتفعيل SDK",
-                overviewTitle: "بديل سحابة لامركزي (AWS / DO / Hetzner)",
-                overviewFlows: "تأجير U2A للمشتري • مكافآت A2U للمزوّد",
-                overviewDesc: "استأجر سيرفرات VPS بعملة Pi دون بطاقات بنكية، أو شارك طاقة أجهزتك الخاملة عبر عُقد مستقلة مع قياسات حية للمعالج والذاكرة.",
+                capKicker: "مجمّع الحوسبة الحي على الشبكة",
+                capTitle: "القوة الحاسوبية المتاحة",
+                capLiveDot: "● قياس حي",
+                boostBtn: "+ دعم بحوسبة إضافية",
+                capLblVcpu: "أنوية vCPU المتاحة",
+                capLblRam: "الذاكرة RAM المتاحة",
+                capLblUtil: "نسبة التحميل",
                 domainKicker: "حالة المطالبة بالدومين وربطه",
                 domainPendingBadge: "بانتظار 5 مستخدمين KYC",
                 domainReachedBadge: "تم تسجيل 5+ جلسات روّاد",
@@ -376,31 +503,35 @@
                 domainNoteNeedLogin: "سجّل الدخول بحساب Pi أولاً ليتم تسجيل اسم المستخدم.",
                 domainNoteReached: (n, list) => `تم تسجيل ${n} جلسات (${list}). جاهز لإرسال طلب الدومين في Pi Browser.`,
                 logVisitBtn: "تسجيل زيارة رائد",
-                tabMkt: "سوق VPS",
+                tabMkt: "خطط الحوسبة",
                 tabProv: "مزوّد العتاد",
                 tabDash: "لوحة القياس",
                 tabArch: "لماذا Pi Next",
-                mktTitle: "استئجار سيرفر VPS لامركزي (دفع U2A)",
-                mktSub: "الدفع بـ Pi • بدون بطاقة بنكية",
-                nanoTag: "بوتات ومواقع",
-                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • عقدة موزعة",
-                proTag: "حوسبة وبيانات",
-                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • عقدة عالية الأداء",
-                cycle: "/ دورة",
-                rentBtn: "استئجار بـ Pi",
+                mktTitle: "خيارات الحوسبة والاشتراكات",
+                mktSub: "الدفع بـ Pi • اشتراك شهري أو سنوي",
+                billingMonthly: "شهري",
+                billingYearly: "سنوي (-20%)",
+                perMonth: "/ شهر",
+                perYear: "/ سنة",
+                subscribeBtn: "اشتراك بـ Pi",
                 provTitle: "بوابة مزوّد العتاد (جاهز لـ A2U)",
                 provBadge: "اربح Pi",
-                provDesc: "حوّل الأجهزة أو السيرفرات الخاملة إلى عُقد ضمن شبكة Pi وتابع أهلية مكافآت A2U.",
+                provDesc: "أضف طاقة حوسبية لزيادة السعة المتاحة في المجمّع وتتبّع أهلية مكافآت A2U.",
                 provLblAlias: "معرّف العقدة",
                 provPlaceholder: "مثال: pispace-node-dz-01",
                 provLblVcpu: "أنوية vCPU المخصصة",
                 provLblRam: "الذاكرة RAM المخصصة",
                 provSubmit: "تسجيل عقدة عتاد خامل",
-                provFeedback: (alias, vcpu, ram, owner) => `تم تسجيل العقدة "${alias}" (${vcpu} vCPU، ${ram} GB RAM) لتتبع مكافآت A2U (${owner}).`,
+                provFeedback: (alias, vcpu, ram, owner) => `تم تسجيل العقدة "${alias}" (${vcpu} vCPU، ${ram} GB RAM) وإضافتها للمجمّع (${owner}).`,
                 dashTitle: "السيرفرات والقياسات الحية",
+                pwdGenTitle: "توليد كلمة مرور وصول للعقدة",
+                pwdLenLabel: "الطول:",
+                pwdGenBtn: "توليد",
+                pwdCopyBtn: "نسخ",
+                pwdCopiedBtn: "تم النسخ",
                 activeSuffix: "نشط",
-                dashEmptyTitle: "لا توجد عُقد أو سيرفرات نشطة بعد",
-                dashEmptySub: "استأجر سيرفراً من سوق VPS أو سجّل عتاداً من مزوّد العتاد لعرض قياسات المعالج والذاكرة.",
+                dashEmptyTitle: "لا توجد عُقد أو اشتراكات نشطة بعد",
+                dashEmptySub: "اشترك في خطة حوسبة أو سجّل عقدة عتاد لعرض قياسات المعالج والذاكرة.",
                 archTitle: "لماذا يتميّز pispace في Pi Next؟",
                 archB1: '<strong class="text-white">منفعة DePIN حقيقية:</strong> موارد حوسبة وسيرفرات للمواقع والبوتات والبيانات مقابل Pi.',
                 archB2: '<strong class="text-white">حل أزمات السحابة:</strong> تجاوز الاحتكار المركزي، تكاليف البطاقات البنكية، وهدر الأجهزة الخاملة.',
@@ -417,13 +548,13 @@
                 alertOutsidePi: "واجهة الدفع متاحة فقط داخل متصفح Pi Browser.",
                 alertApproveErr: "حدث خطأ أثناء اعتماد الدفع.",
                 alertCompleteErr: (msg) => "خطأ في إتمام الدفع: " + msg,
-                alertPaymentOk: "تم الدفع بنجاح! تم تخصيص مورد السيرفر.",
+                alertPaymentOk: (plan, cycleLbl) => `تم تفعيل الاشتراك (${cycleLbl}): ${plan}!`,
                 alertCancelled: "تم إلغاء عملية الدفع.",
                 alertPaymentErr: "حدث خطأ أثناء الدفع.",
                 cardProviderBadge: "جاهز لـ A2U",
-                cardProviderRole: (owner) => `المشغّل: ${owner} • مشاركة طاقة حوسبية خاملة`,
-                cardRentedBadge: "يعمل (U2A)",
-                cardRentedRole: (user) => `مستأجر بواسطة @${user}`,
+                cardProviderRole: (owner) => `المشغّل: ${owner} • دعم سعة المجمّع`,
+                cardSubBadge: (cycleLbl) => `نشط (${cycleLbl})`,
+                cardSubRole: (user) => `اشتراك بواسطة @${user}`,
                 cpuLbl: "قياس المعالج:",
                 ramLbl: "قياس الذاكرة:"
             },
@@ -440,9 +571,13 @@
                 envChecking: "正在检测 Pi Browser...",
                 envReady: "Pi Browser 已就绪",
                 envOutside: "请在 Pi Browser 中打开以使用 Pi SDK",
-                overviewTitle: "分布式云替代方案（AWS / DO / Hetzner）",
-                overviewFlows: "U2A 租用算力 • A2U 节点奖励",
-                overviewDesc: "无需银行卡即可使用 Pi 租用 VPS 实例，或在独立分布式节点上共享闲置硬件并查看实时 CPU/内存遥测。",
+                capKicker: "实时网络算力池",
+                capTitle: "可用计算能力",
+                capLiveDot: "● 实时遥测",
+                boostBtn: "+ 扩容算力",
+                capLblVcpu: "可用 vCPU",
+                capLblRam: "可用内存",
+                capLblUtil: "算力负载",
                 domainKicker: "域名认领与绑定状态",
                 domainPendingBadge: "等待 5 位 KYC 先锋",
                 domainReachedBadge: "已记录 5+ 位先锋检查点",
@@ -457,31 +592,35 @@
                 domainNoteNeedLogin: "请先使用 Pi 登录以便记录您的用户名。",
                 domainNoteReached: (n, list) => `已记录 ${n} 个独立会话（${list}）。可在 Pi Browser 中提交域名认领。`,
                 logVisitBtn: "记录先锋访问",
-                tabMkt: "VPS 算力池",
+                tabMkt: "算力套餐",
                 tabProv: "节点提供方",
                 tabDash: "监控面板",
                 tabArch: "Pi Next 优势",
-                mktTitle: "租用去中心化 VPS（U2A 支付）",
-                mktSub: "使用 Pi 支付 • 无需银行卡",
-                nanoTag: "机器人与网站",
-                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • 分布式节点",
-                proTag: "算力与数据",
-                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • 高吞吐节点",
-                cycle: "/ 周期",
-                rentBtn: "使用 Pi 租用",
+                mktTitle: "多档算力与订阅方案",
+                mktSub: "使用 Pi 支付 • 月付或年付",
+                billingMonthly: "月付",
+                billingYearly: "年付 (-20%)",
+                perMonth: "/ 月",
+                perYear: "/ 年",
+                subscribeBtn: "Pi 订阅",
                 provTitle: "硬件提供方门户（支持 A2U）",
                 provBadge: "赚取 Pi",
-                provDesc: "将闲置电脑、服务器或备用算力接入分布式 Pi 节点，并追踪 A2U 奖励资格。",
+                provDesc: "贡献闲置硬件以扩充算力池容量，并追踪 A2U 奖励资格。",
                 provLblAlias: "节点标识",
                 provPlaceholder: "例如 pispace-node-sg-01",
                 provLblVcpu: "分配 vCPU",
                 provLblRam: "分配内存 RAM",
                 provSubmit: "注册闲置硬件节点",
-                provFeedback: (alias, vcpu, ram, owner) => `节点“${alias}”（${vcpu} vCPU，${ram} GB RAM）已注册用于 A2U 奖励追踪（${owner}）。`,
+                provFeedback: (alias, vcpu, ram, owner) => `节点“${alias}”（${vcpu} vCPU，${ram} GB RAM）已加入算力池与 A2U 追踪（${owner}）。`,
                 dashTitle: "在线服务器与遥测",
+                pwdGenTitle: "生成节点访问密码",
+                pwdLenLabel: "长度：",
+                pwdGenBtn: "生成",
+                pwdCopyBtn: "复制",
+                pwdCopiedBtn: "已复制",
                 activeSuffix: "运行中",
-                dashEmptyTitle: "暂无活跃节点或 VPS 实例",
-                dashEmptySub: "在“VPS 算力池”租用服务器或在“节点提供方”注册硬件，即可查看实时 CPU 与内存遥测。",
+                dashEmptyTitle: "暂无活跃节点或订阅实例",
+                dashEmptySub: "订阅算力套餐或注册硬件节点，即可查看实时 CPU 与内存遥测。",
                 archTitle: "为什么 pispace 契合 Pi Next？",
                 archB1: '<strong class="text-white">真实 DePIN 效用：</strong> 为网站、机器人与数据处理提供分布式算力与 VPS，使用 Pi 结算。',
                 archB2: '<strong class="text-white">解决传统云痛点：</strong> 打破中心化垄断、高昂法币门槛与闲置硬件浪费。',
@@ -498,13 +637,13 @@
                 alertOutsidePi: "Pi 支付接口仅可在 Pi Browser 内使用。",
                 alertApproveErr: "支付批准出错。",
                 alertCompleteErr: (msg) => "完成支付出错：" + msg,
-                alertPaymentOk: "U2A 支付成功！VPS 节点已分配。",
+                alertPaymentOk: (plan, cycleLbl) => `订阅已生效（${cycleLbl}）：${plan}！`,
                 alertCancelled: "支付已取消。",
                 alertPaymentErr: "支付出错。",
                 cardProviderBadge: "A2U 就绪",
-                cardProviderRole: (owner) => `运营方：${owner} • 贡献闲置算力`,
-                cardRentedBadge: "运行中 (U2A)",
-                cardRentedRole: (user) => `租用者：@${user}`,
+                cardProviderRole: (owner) => `运营方：${owner} • 已扩充算力池`,
+                cardSubBadge: (cycleLbl) => `已订阅 (${cycleLbl})`,
+                cardSubRole: (user) => `订阅者：@${user}`,
                 cpuLbl: "CPU 遥测：",
                 ramLbl: "内存遥测："
             },
@@ -521,9 +660,13 @@
                 envChecking: "Проверка Pi Browser...",
                 envReady: "Pi Browser готов",
                 envOutside: "Откройте в Pi Browser для работы Pi SDK",
-                overviewTitle: "Децентрализованная альтернатива облакам (AWS / DO / Hetzner)",
-                overviewFlows: "Аренда U2A • Награды узлам A2U",
-                overviewDesc: "Арендуйте VPS за Pi без банковских карт или монетизируйте простаивающее железо в сети узлов с живой телеметрией CPU и RAM.",
+                capKicker: "Живой пул мощностей сети",
+                capTitle: "Доступная вычислительная мощность",
+                capLiveDot: "● Телеметрия онлайн",
+                boostBtn: "+ Добавить мощность",
+                capLblVcpu: "Доступно vCPU",
+                capLblRam: "Доступно RAM",
+                capLblUtil: "Загрузка пула",
                 domainKicker: "Статус клейма и привязки домена",
                 domainPendingBadge: "Ожидается 5 KYC-пионеров",
                 domainReachedBadge: "Зафиксировано 5+ сессий пионеров",
@@ -538,31 +681,35 @@
                 domainNoteNeedLogin: "Сначала войдите через Pi, чтобы сохранить имя пользователя.",
                 domainNoteReached: (n, list) => `Зафиксировано уникальных сессий: ${n} (${list}). Можно отправить клейм домена в Pi Browser.`,
                 logVisitBtn: "Отметить визит пионера",
-                tabMkt: "Пул VPS",
+                tabMkt: "Тарифы",
                 tabProv: "Провайдер",
                 tabDash: "Мониторинг",
                 tabArch: "Зачем Pi Next",
-                mktTitle: "Аренда децентрализованного VPS (оплата U2A)",
-                mktSub: "Оплата в Pi • Без банковской карты",
-                nanoTag: "Боты и сайты",
-                nanoSpecs: "2 vCPU • 4GB RAM • 50GB NVMe • Распределённый узел",
-                proTag: "Вычисления и данные",
-                proSpecs: "4 vCPU • 16GB RAM • 200GB NVMe • Высокая пропускная способность",
-                cycle: "/ цикл",
-                rentBtn: "Арендовать за Pi",
+                mktTitle: "Варианты вычислений и подписки",
+                mktSub: "Оплата в Pi • Ежемесячно или ежегодно",
+                billingMonthly: "Месяц",
+                billingYearly: "Год (-20%)",
+                perMonth: "/ мес",
+                perYear: "/ год",
+                subscribeBtn: "Подписка за Pi",
                 provTitle: "Портал поставщика железа (готово к A2U)",
                 provBadge: "Заработок Pi",
-                provDesc: "Подключайте простаивающие ПК, серверы или свободные мощности к сети узлов Pi и отслеживайте награды A2U.",
+                provDesc: "Добавляйте мощности для расширения пула и отслеживайте награды A2U.",
                 provLblAlias: "Идентификатор узла",
                 provPlaceholder: "напр. pispace-node-eu-01",
                 provLblVcpu: "Выделено vCPU",
                 provLblRam: "Выделено RAM",
                 provSubmit: "Зарегистрировать узел железа",
-                provFeedback: (alias, vcpu, ram, owner) => `Узел «${alias}» (${vcpu} vCPU, ${ram} GB RAM) зарегистрирован для учёта наград A2U (${owner}).`,
+                provFeedback: (alias, vcpu, ram, owner) => `Узел «${alias}» (${vcpu} vCPU, ${ram} GB RAM) добавлен в пул и учёт A2U (${owner}).`,
                 dashTitle: "Активные серверы и телеметрия",
+                pwdGenTitle: "Генератор пароля доступа к узлу",
+                pwdLenLabel: "Длина:",
+                pwdGenBtn: "Создать",
+                pwdCopyBtn: "Копировать",
+                pwdCopiedBtn: "Скопировано",
                 activeSuffix: "активно",
-                dashEmptyTitle: "Пока нет активных узлов или VPS",
-                dashEmptySub: "Арендуйте VPS в «Пул VPS» или зарегистрируйте узел в «Провайдер», чтобы видеть телеметрию CPU и RAM.",
+                dashEmptyTitle: "Пока нет активных узлов или подписок",
+                dashEmptySub: "Оформите подписку на вычисления или зарегистрируйте узел, чтобы видеть телеметрию CPU и RAM.",
                 archTitle: "Почему pispace подходит для Pi Next?",
                 archB1: '<strong class="text-white">Реальная польза DePIN:</strong> распределённые вычисления и VPS для сайтов, ботов и задач данных за Pi.',
                 archB2: '<strong class="text-white">Решение проблем облаков:</strong> снижение монополизации, барьеров карт и простоя оборудования.',
@@ -579,28 +726,140 @@
                 alertOutsidePi: "Платёжное API Pi доступно только внутри Pi Browser.",
                 alertApproveErr: "Ошибка подтверждения платежа.",
                 alertCompleteErr: (msg) => "Ошибка завершения платежа: " + msg,
-                alertPaymentOk: "Платёж U2A прошёл успешно! Ресурс VPS выделен.",
+                alertPaymentOk: (plan, cycleLbl) => `Подписка активна (${cycleLbl}): ${plan}!`,
                 alertCancelled: "Платёж отменён.",
                 alertPaymentErr: "Ошибка при оплате.",
                 cardProviderBadge: "Готово к A2U",
-                cardProviderRole: (owner) => `Оператор: ${owner} • Предоставление свободных мощностей`,
-                cardRentedBadge: "Работает (U2A)",
-                cardRentedRole: (user) => `Арендовал @${user}`,
+                cardProviderRole: (owner) => `Оператор: ${owner} • Мощность пула увеличена`,
+                cardSubBadge: (cycleLbl) => `Активно (${cycleLbl})`,
+                cardSubRole: (user) => `Подписка @${user}`,
                 cpuLbl: "Телеметрия CPU:",
                 ramLbl: "Телеметрия RAM:"
             }
         };
 
         let currentLang = "en";
+        let billingCycle = "monthly";
         let activeCount = 0;
         let loggedPioneers = [];
         let isPiBrowserReady = false;
         let currentWalletDisplay = null;
 
+        let poolState = {
+            availVcpu: 128,
+            availRam: 512,
+            loadPct: 34
+        };
+
         function t(key, ...args) {
             const pack = I18N[currentLang] || I18N.en;
             const val = pack[key] !== undefined ? pack[key] : I18N.en[key];
             return typeof val === "function" ? val(...args) : val;
+        }
+
+        function getCategoryIconSvg(iconName) {
+            if (iconName === "terminal") {
+                return '<svg class="w-4 h-4 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>';
+            }
+            if (iconName === "zap") {
+                return '<svg class="w-4 h-4 text-fuchsia-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
+            }
+            if (iconName === "layers") {
+                return '<svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polyline><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>';
+            }
+            return '<svg class="w-4 h-4 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>';
+        }
+
+        function generateNodePassword() {
+            const lenInput = document.getElementById("pwd-length");
+            let length = parseInt(lenInput.value, 10) || 18;
+            length = Math.max(12, Math.min(64, length));
+            lenInput.value = length;
+
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*";
+            let result = "";
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("pwd-output").value = result;
+            document.getElementById("pwd-copy-label").innerText = t("pwdCopyBtn");
+        }
+
+        function copyNodePassword() {
+            const out = document.getElementById("pwd-output");
+            if (!out.value) {
+                generateNodePassword();
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(out.value).catch(() => {});
+            } else {
+                out.select();
+                document.execCommand("copy");
+            }
+            document.getElementById("pwd-copy-label").innerText = t("pwdCopiedBtn");
+        }
+
+        function refreshCapacityBar() {
+            document.getElementById("cap-val-vcpu").innerText = `${poolState.availVcpu} vCPU`;
+            document.getElementById("cap-val-ram").innerText = `${poolState.availRam} GB`;
+            const clampedLoad = Math.max(8, Math.min(96, Math.round(poolState.loadPct)));
+            document.getElementById("cap-val-util").innerText = `${clampedLoad}%`;
+            document.getElementById("cap-progress-bar").style.width = `${clampedLoad}%`;
+        }
+
+        function boostNetworkCapacity() {
+            poolState.availVcpu += 16;
+            poolState.availRam += 64;
+            poolState.loadPct = Math.max(12, poolState.loadPct - 3);
+            refreshCapacityBar();
+        }
+
+        function setBillingCycle(cycle) {
+            if (cycle !== "monthly" && cycle !== "yearly") return;
+            billingCycle = cycle;
+
+            const mBtn = document.getElementById("billing-monthly-btn");
+            const yBtn = document.getElementById("billing-yearly-btn");
+            if (cycle === "monthly") {
+                mBtn.className = "px-3 py-1.5 rounded-lg bg-purple-600 text-white transition";
+                yBtn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
+            } else {
+                yBtn.className = "px-3 py-1.5 rounded-lg bg-purple-600 text-white transition";
+                mBtn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
+            }
+            renderComputePlans();
+        }
+
+        function renderComputePlans() {
+            const container = document.getElementById("plans-container");
+            const isYearly = billingCycle === "yearly";
+            const cycleSuffix = isYearly ? t("perYear") : t("perMonth");
+
+            container.innerHTML = COMPUTE_PLANS.map((plan) => {
+                const name = plan.name[currentLang] || plan.name.en;
+                const tag = plan.tag[currentLang] || plan.tag.en;
+                const price = isYearly ? plan.yearlyPi : plan.monthlyPi;
+                const cardClass = plan.featured ? "accent-card p-4 flex justify-between items-center gap-3" : "glass-card p-4 flex justify-between items-center gap-3";
+                const titleClass = plan.featured ? "font-bold text-purple-200 text-sm sm:text-base" : "font-bold text-purple-300 text-sm sm:text-base";
+                const tagClass = plan.featured ? "text-[10px] bg-purple-500/30 text-purple-100 px-2 py-0.5 rounded" : "text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded";
+
+                return `
+                    <div class="${cardClass}">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${getCategoryIconSvg(plan.categoryIcon)}
+                                <h3 class="${titleClass}">${name}</h3>
+                                <span class="${tagClass}">${tag}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">${plan.vcpu} vCPU • ${plan.ram}GB RAM • ${plan.nvme}</p>
+                            <p class="text-sm font-bold text-white mt-2">${price} Pi <span class="text-xs font-normal text-slate-400">${cycleSuffix}</span></p>
+                        </div>
+                        <button type="button" onclick="subscribeComputePlan('${plan.id}', ${price}, ${plan.vcpu}, ${plan.ram})" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
+                            ${t("subscribeBtn")}
+                        </button>
+                    </div>
+                `;
+            }).join("");
         }
 
         function setLanguage(lang) {
@@ -640,9 +899,14 @@
                 envEl.innerText = t("envOutside");
             }
 
-            document.getElementById("overview-title").innerText = t("overviewTitle");
-            document.getElementById("overview-flows").innerText = t("overviewFlows");
-            document.getElementById("overview-desc").innerText = t("overviewDesc");
+            document.getElementById("cap-kicker").innerText = t("capKicker");
+            document.getElementById("cap-title").innerText = t("capTitle");
+            document.getElementById("cap-live-dot").innerText = t("capLiveDot");
+            document.getElementById("boost-btn-text").innerText = t("boostBtn");
+            document.getElementById("cap-lbl-vcpu").innerText = t("capLblVcpu");
+            document.getElementById("cap-lbl-ram").innerText = t("capLblRam");
+            document.getElementById("cap-lbl-util").innerText = t("capLblUtil");
+            refreshCapacityBar();
 
             document.getElementById("domain-kicker").innerText = t("domainKicker");
             document.getElementById("domain-desc").innerHTML = t("domainDesc");
@@ -660,15 +924,9 @@
 
             document.getElementById("mkt-title").innerText = t("mktTitle");
             document.getElementById("mkt-sub").innerText = t("mktSub");
-            document.getElementById("nano-tag").innerText = t("nanoTag");
-            document.getElementById("nano-specs").innerText = t("nanoSpecs");
-            document.getElementById("pro-tag").innerText = t("proTag");
-            document.getElementById("pro-specs").innerText = t("proSpecs");
-            document.getElementById("cycle-nano").innerText = t("cycle");
-            document.getElementById("cycle-pro").innerText = t("cycle");
-            document.querySelectorAll(".rent-btn").forEach((b) => {
-                b.innerText = t("rentBtn");
-            });
+            document.getElementById("billing-monthly-btn").innerText = t("billingMonthly");
+            document.getElementById("billing-yearly-btn").innerText = t("billingYearly");
+            renderComputePlans();
 
             document.getElementById("prov-title").innerText = t("provTitle");
             document.getElementById("prov-badge").innerText = t("provBadge");
@@ -680,6 +938,10 @@
             document.getElementById("prov-submit-btn").innerText = t("provSubmit");
 
             document.getElementById("dash-title").innerText = t("dashTitle");
+            document.getElementById("pwd-gen-title").innerText = t("pwdGenTitle");
+            document.getElementById("pwd-len-label").innerText = t("pwdLenLabel");
+            document.getElementById("pwd-gen-btn").innerText = t("pwdGenBtn");
+            document.getElementById("pwd-copy-label").innerText = t("pwdCopyBtn");
             updateAllocationCounter();
             const emptyTitle = document.getElementById("dash-empty-title");
             const emptySub = document.getElementById("dash-empty-sub");
@@ -775,6 +1037,7 @@
 
         async function initPi() {
             setLanguage(currentLang);
+            generateNodePassword();
             detectEnvironment();
 
             if (typeof Pi === 'undefined') {
@@ -897,6 +1160,11 @@
             const alias = aliasInput || `pispace-node-${Math.floor(100 + Math.random() * 900)}`;
             const owner = window.piUser?.username ? `@${window.piUser.username}` : "Pi Session";
 
+            poolState.availVcpu += vcpu;
+            poolState.availRam += ram;
+            poolState.loadPct = Math.max(10, poolState.loadPct - 2);
+            refreshCapacityBar();
+
             const feedback = document.getElementById('provider-feedback');
             feedback.classList.remove('hidden');
             feedback.innerText = t("provFeedback", alias, vcpu, ram, owner);
@@ -911,7 +1179,11 @@
             );
         }
 
-        async function deployServer(tierName, amount, vcpu, ram) {
+        async function subscribeComputePlan(planId, amount, vcpu, ram) {
+            const planObj = COMPUTE_PLANS.find((p) => p.id === planId) || COMPUTE_PLANS[0];
+            const planName = planObj.name[currentLang] || planObj.name.en;
+            const cycleLbl = billingCycle === "yearly" ? t("billingYearly") : t("billingMonthly");
+
             if (!window.piUser) {
                 alert(t("alertNeedLogin"));
                 authenticateUser();
@@ -926,8 +1198,8 @@
             try {
                 Pi.createPayment({
                     amount: amount,
-                    memo: `Rent ${tierName} on pispace`,
-                    metadata: { tier: tierName, project: "pispace", flow: "U2A" },
+                    memo: `pispace ${planObj.id} (${billingCycle})`,
+                    metadata: { planId: planObj.id, billingCycle: billingCycle, project: "pispace", flow: "U2A" },
                 }, {
                     onReadyForServerApproval: async (paymentId) => {
                         try {
@@ -957,11 +1229,16 @@
                                 throw new Error(errorMsg);
                             }
 
-                            alert(t("alertPaymentOk"));
+                            poolState.availVcpu = Math.max(vcpu, poolState.availVcpu - vcpu);
+                            poolState.availRam = Math.max(ram, poolState.availRam - ram);
+                            poolState.loadPct = Math.min(95, poolState.loadPct + 4);
+                            refreshCapacityBar();
+
+                            alert(t("alertPaymentOk", planName, cycleLbl));
                             appendTelemetryCard(
-                                `${tierName} (${amount} Pi)`,
-                                t("cardRentedBadge"),
-                                t("cardRentedRole", window.piUser.username),
+                                `${planName} (${amount} Pi)`,
+                                t("cardSubBadge", cycleLbl),
+                                t("cardSubRole", window.piUser.username),
                                 vcpu,
                                 ram,
                                 `TXID: ${txid.slice(0, 14)}...`
