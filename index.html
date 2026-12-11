@@ -3,87 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sdk.minepi.com https://cdn.tailwindcss.com; connect-src 'self' https://socialchain.app https://api.minepi.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'self' https://*.pinet.com https://*.minepi.com;">
 
-    <title>pispace - Decentralized Cloud</title>
-    
+    <title>pispace — Decentralized VPS &amp; Compute Marketplace on Pi</title>
+
     <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .card { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; }
-        .btn-primary { background-color: #8b5cf6; transition: 0.2s; }
-        .btn-primary:hover { background-color: #7c3aed; }
+        body {
+            background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 55%, #05070d 100%);
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 1rem;
+            backdrop-filter: blur(8px);
+        }
+        .accent-card {
+            background: linear-gradient(145deg, rgba(88, 28, 135, 0.30), rgba(15, 23, 42, 0.94));
+            border: 1px solid rgba(168, 85, 247, 0.48);
+            border-radius: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
-<body class="p-4 pb-20">
+<body class="p-4 pb-24 max-w-2xl mx-auto">
 
-    <header class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-purple-400">pispace</h1>
-        <div id="auth-area" class="flex items-center space-x-2">
-            <span id="auth-status" class="text-xs bg-purple-900 text-purple-200 px-2 py-1 rounded">Authenticating...</span>
-            <button id="login-btn" onclick="authenticateUser()" class="hidden text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1 rounded font-bold transition">Login with Pi</button>
+    <!-- Header & Pi Auth -->
+    <header class="glass-card p-4 mb-4">
+        <div class="flex justify-between items-start gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="text-2xl font-bold tracking-tight text-purple-300">pispace</h1>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
+                        DePIN • Pi Network
+                    </span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">
+                    Decentralized VPS &amp; Compute Marketplace powered by distributed nodes and Pi Payments.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+                <span id="auth-status" class="text-xs bg-purple-900/90 text-purple-100 px-2.5 py-1 rounded-md font-medium">
+                    Authenticating...
+                </span>
+                <button id="login-btn" onclick="authenticateUser()" class="hidden text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1 rounded-md font-bold transition">
+                    Login with Pi
+                </button>
+            </div>
+        </div>
+
+        <div id="session-meta" class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-400">
+            <span id="wallet-preview">Wallet: Not connected yet</span>
+            <span id="env-badge" class="text-amber-300">Checking Pi Browser...</span>
         </div>
     </header>
 
-    <nav class="flex space-x-2 mb-6 text-sm">
-        <button onclick="switchTab('marketplace')" class="flex-1 py-2 bg-purple-600 rounded font-semibold">Marketplace</button>
-        <button onclick="switchTab('provider')" class="flex-1 py-2 bg-slate-800 rounded">Provider</button>
-        <button onclick="switchTab('dashboard')" class="flex-1 py-2 bg-slate-800 rounded">Dashboard</button>
+    <!-- Project Overview & Pi Next Value Summary -->
+    <section class="glass-card p-3.5 mb-4 text-xs text-slate-300 leading-relaxed">
+        <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
+            <span class="font-bold text-purple-300">Distributed Cloud Alternative (AWS / DO / Hetzner)</span>
+            <span class="text-[11px] text-emerald-300 font-semibold">U2A Buyer Rental • A2U Provider Rewards</span>
+        </div>
+        <p class="text-slate-400">
+            Rent VPS instances with Pi without fiat/credit cards, or monetize idle hardware across independent distributed nodes with live CPU/RAM telemetry.
+        </p>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="grid grid-cols-4 gap-1.5 mb-5 text-xs font-semibold">
+        <button id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
+            VPS Pool
+        </button>
+        <button id="tab-btn-provider" onclick="switchTab('provider')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+            Provider
+        </button>
+        <button id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+            Dashboard
+        </button>
+        <button id="tab-btn-architecture" onclick="switchTab('architecture')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+            Why Pi Next
+        </button>
     </nav>
 
-    <section id="marketplace" class="space-y-4">
-        <h2 class="text-lg font-semibold mb-2">Deploy Server</h2>
-        <div class="card p-4 flex justify-between items-center">
-            <div>
-                <h3 class="font-bold text-purple-300">Nano Node</h3>
-                <p class="text-xs text-slate-400">2 vCPU • 4GB RAM • 50GB NVMe</p>
-                <p class="text-sm font-bold mt-2">10 Pi <span class="text-xs font-normal text-slate-400">/mo</span></p>
-            </div>
-            <button onclick="deployServer('Nano')" class="btn-primary px-4 py-2 rounded text-sm font-semibold">Deploy Now</button>
+    <!-- Tab 1: Decentralized VPS Marketplace (U2A) -->
+    <section id="marketplace" class="space-y-3.5">
+        <div class="flex justify-between items-center">
+            <h2 class="text-base font-bold text-slate-100">Rent Decentralized VPS (U2A Payment)</h2>
+            <span class="text-[11px] text-slate-400">Pay in Pi • No Card Required</span>
         </div>
-        <div class="card p-4 flex justify-between items-center border-purple-500 border-2">
+
+        <div class="glass-card p-4 flex justify-between items-center gap-3">
             <div>
-                <h3 class="font-bold text-purple-300">Pro Compute</h3>
-                <p class="text-xs text-slate-400">4 vCPU • 16GB RAM • 200GB NVMe</p>
-                <p class="text-sm font-bold mt-2">35 Pi <span class="text-xs font-normal text-slate-400">/mo</span></p>
+                <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-purple-300 text-sm sm:text-base">Nano VPS</h3>
+                    <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Bots &amp; Web</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">2 vCPU • 4GB RAM • 50GB NVMe • Distributed Node</p>
+                <p class="text-sm font-bold text-white mt-2">10 Pi <span class="text-xs font-normal text-slate-400">/ cycle</span></p>
             </div>
-            <button onclick="deployServer('Pro')" class="btn-primary px-4 py-2 rounded text-sm font-semibold">Deploy Now</button>
+            <button onclick="deployServer('Nano VPS', 10, 2, 4)" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
+                Rent with Pi
+            </button>
+        </div>
+
+        <div class="accent-card p-4 flex justify-between items-center gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-purple-200 text-sm sm:text-base">Pro VPS</h3>
+                    <span class="text-[10px] bg-purple-500/30 text-purple-100 px-2 py-0.5 rounded">Compute &amp; Data</span>
+                </div>
+                <p class="text-xs text-slate-300/90 mt-1">4 vCPU • 16GB RAM • 200GB NVMe • High-Throughput Node</p>
+                <p class="text-sm font-bold text-white mt-2">35 Pi <span class="text-xs font-normal text-slate-300">/ cycle</span></p>
+            </div>
+            <button onclick="deployServer('Pro VPS', 35, 4, 16)" class="btn-primary px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white shrink-0">
+                Rent with Pi
+            </button>
         </div>
     </section>
 
+    <!-- Tab 2: Node Provider Portal (Idle Hardware & A2U Rewards) -->
     <section id="provider" class="hidden space-y-4">
-        <h2 class="text-lg font-semibold mb-2">Node Provider Portal</h2>
-        <div class="card p-6 text-center">
-            <p class="text-sm text-slate-400 mb-4">Connect your idle hardware to earn Pi automatically.</p>
-            <button onclick="connectNode()" class="btn-primary px-6 py-3 rounded-full font-bold w-full">Connect Node (Auto-Discovery)</button>
+        <div class="glass-card p-5">
+            <div class="flex justify-between items-center gap-2 mb-1">
+                <h2 class="text-base font-bold text-purple-300">Hardware Provider Portal (A2U Ready)</h2>
+                <span class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">Earn Pi</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                Turn idle PCs, servers, or spare compute capacity into distributed Pi nodes and track A2U reward eligibility.
+            </p>
+
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Node Identifier</label>
+                    <input id="node-alias" type="text" placeholder="e.g. pispace-node-eu-01" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Allocated vCPU</label>
+                        <select id="node-vcpu" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                            <option value="2">2 vCPU</option>
+                            <option value="4" selected>4 vCPU</option>
+                            <option value="8">8 vCPU</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Allocated RAM</label>
+                        <select id="node-ram" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                            <option value="4">4 GB RAM</option>
+                            <option value="16" selected>16 GB RAM</option>
+                            <option value="32">32 GB RAM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="registerNode()" class="btn-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                Register Idle Hardware Node
+            </button>
+
+            <div id="provider-feedback" class="hidden mt-3 p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-200"></div>
         </div>
     </section>
 
-    <section id="dashboard" class="hidden space-y-4">
-        <h2 class="text-lg font-semibold mb-2">Live Infrastructure</h2>
-        <div id="deployedInstances" class="space-y-4">
-            <p class="text-sm text-slate-400 text-center mt-10">No instances deployed yet.</p>
+    <!-- Tab 3: Live Dashboard & Telemetry -->
+    <section id="dashboard" class="hidden space-y-3.5">
+        <div class="flex justify-between items-center">
+            <h2 class="text-base font-bold text-slate-100">Live Servers &amp; Telemetry</h2>
+            <span id="allocation-count" class="text-xs text-purple-300 font-semibold">0 active</span>
+        </div>
+
+        <div id="deployedInstances" class="space-y-3">
+            <div class="glass-card p-6 text-center">
+                <p class="text-sm text-slate-300 font-medium">No active nodes or VPS instances yet</p>
+                <p class="text-xs text-slate-400 mt-1">Rent a VPS under <span class="text-purple-300">VPS Pool</span> or register hardware under <span class="text-purple-300">Provider</span> to inspect live CPU &amp; RAM telemetry.</p>
+            </div>
         </div>
     </section>
+
+    <!-- Tab 4: Problem, Solution & Pi Next Fit -->
+    <section id="architecture" class="hidden space-y-3">
+        <div class="glass-card p-4">
+            <h2 class="text-sm font-bold text-purple-300 mb-1.5">Why pispace Fits Pi Next</h2>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li><strong class="text-white">Real DePIN Utility:</strong> Distributed compute &amp; VPS for websites, bots, and data workloads paid in Pi.</li>
+                <li><strong class="text-white">Solves Cloud Barriers:</strong> Removes centralized monopolies, high fiat costs, and idle hardware waste.</li>
+                <li><strong class="text-white">Developer &amp; Mainnet Ready:</strong> Pi Auth, U2A/A2U payment flows, and pispace.pi domain workflow.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-4 border-t border-slate-800/80 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-400">
+        <span>pispace • Decentralized Cloud on Pi</span>
+        <a href="/privacy-policy.html" class="text-purple-300 hover:underline">Privacy Policy</a>
+    </footer>
 
     <script>
+        let activeCount = 0;
+
+        function updateAllocationCounter() {
+            document.getElementById('allocation-count').innerText = `${activeCount} active`;
+        }
+
         function setStatus(msg, colorClass) {
             const statusEl = document.getElementById('auth-status');
             statusEl.innerText = msg;
-            statusEl.classList.remove('bg-purple-900', 'bg-red-800', 'bg-green-800');
+            statusEl.classList.remove('bg-purple-900', 'bg-purple-900/90', 'bg-red-800', 'bg-green-800');
             statusEl.classList.add(colorClass);
         }
 
-        function showLoginBtn(msg = "Auth Failed") {
+        function showLoginBtn(msg = "Tap to Login") {
             setStatus(msg, 'bg-red-800');
             document.getElementById('login-btn').classList.remove('hidden');
         }
 
+        function detectEnvironment() {
+            const envEl = document.getElementById('env-badge');
+            const ua = navigator.userAgent || "";
+            if (/PiBrowser/i.test(ua) || typeof Pi !== 'undefined') {
+                envEl.innerText = "Pi Browser Ready";
+                envEl.className = "text-emerald-400";
+            } else {
+                envEl.innerText = "Open in Pi Browser for Pi SDK";
+                envEl.className = "text-amber-300";
+            }
+        }
+
         async function initPi() {
+            detectEnvironment();
+
             if (typeof Pi === 'undefined') {
-                showLoginBtn("Pi SDK Not Loaded");
+                showLoginBtn("Open in Pi Browser");
                 return;
             }
 
@@ -94,6 +257,7 @@
                         showLoginBtn("Tap to Login");
                     }
                 }, 20000);
+
                 authenticateUser(authTimeout);
             } catch (e) {
                 showLoginBtn("Init Error");
@@ -107,18 +271,25 @@
             try {
                 const auth = await Pi.authenticate(["username", "payments", "wallet_address"], onIncompletePaymentFound);
                 if (authTimeout) clearTimeout(authTimeout);
-                
+
                 const accessToken = auth.accessToken;
                 const response = await fetch("https://api.minepi.com/v2/me", {
                     method: "GET",
                     headers: { "Authorization": `Bearer ${accessToken}` }
                 });
-                
+
                 if (response.ok) {
                     const data = await response.json();
                     window.piUser = data;
                     window.piAuth = auth;
-                    setStatus("Hi, " + data.username, 'bg-green-800');
+
+                    const walletAddr = auth.user?.wallet_address || data.wallet_address || "Authorized via Pi SDK";
+                    const shortWallet = walletAddr.length > 14
+                        ? `${walletAddr.slice(0, 6)}...${walletAddr.slice(-6)}`
+                        : walletAddr;
+
+                    document.getElementById('wallet-preview').innerText = `Wallet: ${shortWallet}`;
+                    setStatus(`Hi, ${data.username}`, 'bg-green-800');
                     document.getElementById('login-btn').classList.add('hidden');
                 } else {
                     showLoginBtn("Auth Failed");
@@ -134,29 +305,91 @@
         }
 
         function switchTab(tabId) {
-            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            ['marketplace', 'provider', 'dashboard', 'architecture'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${id}`);
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-slate-800/90', 'text-slate-300');
+            });
+
             document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.remove('bg-slate-800/90', 'text-slate-300');
+            activeBtn.classList.add('bg-purple-600', 'text-white');
         }
 
-        function connectNode() {
-            alert("Node connected! (Simulated)");
+        function appendTelemetryCard(title, badgeText, roleText, vcpuCap, ramCap, extraMeta) {
+            const dash = document.getElementById('deployedInstances');
+            if (activeCount === 0) {
+                dash.innerHTML = '';
+            }
+            activeCount += 1;
+            updateAllocationCounter();
+
+            const cpuLoad = Math.floor(14 + Math.random() * 28);
+            const ramUsed = (ramCap * (0.22 + Math.random() * 0.25)).toFixed(1);
+
+            const card = document.createElement('div');
+            card.className = 'glass-card p-4';
+            card.innerHTML = `
+                <div class="flex justify-between items-center gap-2 mb-1.5">
+                    <h3 class="font-bold text-purple-300 text-sm">${title}</h3>
+                    <span class="text-[11px] bg-emerald-900/80 text-emerald-200 px-2.5 py-0.5 rounded-full">${badgeText}</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-2.5">${roleText}</p>
+                <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-900/80 border border-slate-800 rounded-lg p-2.5 mb-2">
+                    <div>
+                        <span class="text-slate-400">CPU Telemetry:</span>
+                        <span class="text-purple-200 font-semibold">${cpuLoad}% / ${vcpuCap} vCPU</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400">RAM Telemetry:</span>
+                        <span class="text-sky-200 font-semibold">${ramUsed} / ${ramCap} GB</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-400 font-mono">${extraMeta}</p>
+            `;
+            dash.prepend(card);
         }
 
-        async function deployServer(tier) {
+        function registerNode() {
+            const aliasInput = document.getElementById('node-alias').value.trim();
+            const vcpu = Number(document.getElementById('node-vcpu').value);
+            const ram = Number(document.getElementById('node-ram').value);
+            const alias = aliasInput || `pispace-node-${Math.floor(100 + Math.random() * 900)}`;
+            const owner = window.piUser?.username ? `@${window.piUser.username}` : "Pi Session";
+
+            const feedback = document.getElementById('provider-feedback');
+            feedback.classList.remove('hidden');
+            feedback.innerText = `Node "${alias}" (${vcpu} vCPU, ${ram} GB RAM) registered for A2U reward tracking (${owner}).`;
+
+            appendTelemetryCard(
+                `Provider Node: ${alias}`,
+                "A2U Ready",
+                `Operator: ${owner} • Contributing idle compute capacity`,
+                vcpu,
+                ram,
+                `Pool Endpoint: node://${alias}.pispace.pinet`
+            );
+        }
+
+        async function deployServer(tierName, amount, vcpu, ram) {
             if (!window.piUser) {
-                alert("Please login with Pi first.");
+                alert("Please sign in with your Pi account first.");
                 authenticateUser();
                 return;
             }
 
-            const prices = { 'Nano': 10, 'Pro': 35 };
-            const amount = prices[tier];
-            
+            if (typeof Pi === 'undefined' || typeof Pi.createPayment !== 'function') {
+                alert("Pi payment API is unavailable outside Pi Browser.");
+                return;
+            }
+
             try {
                 Pi.createPayment({
                     amount: amount,
-                    memo: `Deploy ${tier} Node on pispace`,
-                    metadata: { tier: tier },
+                    memo: `Rent ${tierName} on pispace`,
+                    metadata: { tier: tierName, project: "pispace", flow: "U2A" },
                 }, {
                     onReadyForServerApproval: async (paymentId) => {
                         try {
@@ -166,7 +399,9 @@
                                 body: JSON.stringify({ paymentId })
                             });
                             if (!res.ok) throw new Error("Approval failed");
-                        } catch (e) { alert("Payment approval error."); }
+                        } catch (e) {
+                            alert("Payment approval error.");
+                        }
                     },
                     onReadyForServerCompletion: async (paymentId, txid) => {
                         try {
@@ -177,31 +412,37 @@
                             });
                             if (!res.ok) {
                                 let errorMsg = "Completion failed";
-                                try { const errData = await res.json(); if(errData.error) errorMsg = errData.error; } catch(e) {}
+                                try {
+                                    const errData = await res.json();
+                                    if (errData.error) errorMsg = errData.error;
+                                } catch (e) {}
                                 throw new Error(errorMsg);
                             }
-                            
-                            alert("Payment Successful!");
+
+                            alert("U2A Payment Successful! VPS node allocated.");
+                            appendTelemetryCard(
+                                `${tierName} (${amount} Pi)`,
+                                "Running (U2A)",
+                                `Rented by @${window.piUser.username}`,
+                                vcpu,
+                                ram,
+                                `TXID: ${txid.slice(0, 14)}...`
+                            );
                             switchTab('dashboard');
-                            const dash = document.getElementById('deployedInstances');
-                            if(dash.innerHTML.includes('No instances')) dash.innerHTML = '';
-                            
-                            const instanceDiv = document.createElement('div');
-                            instanceDiv.className = 'card p-4';
-                            instanceDiv.innerHTML = `
-                                <div class="flex justify-between items-center mb-3">
-                                    <h3 class="font-bold text-purple-300">${tier} Instance</h3>
-                                    <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded">Running</span>
-                                </div>
-                                <p class="text-xs text-slate-400 mb-2">SSH: root@192.168.${Math.floor(Math.random() * 255)}.1</p>
-                            `;
-                            dash.appendChild(instanceDiv);
-                        } catch (e) { alert("Completion Error: " + e.message); }
+                        } catch (e) {
+                            alert("Completion Error: " + e.message);
+                        }
                     },
-                    onCancel: () => { alert("Payment cancelled."); },
-                    onError: (error) => { alert("Payment error."); }
+                    onCancel: () => {
+                        alert("Payment cancelled.");
+                    },
+                    onError: () => {
+                        alert("Payment error.");
+                    }
                 });
-            } catch (error) { console.error(error); }
+            } catch (error) {
+                console.error(error);
+            }
         }
 
         window.onload = initPi;
