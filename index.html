@@ -215,6 +215,27 @@
             </div>
         </div>
 
+        <!-- Micro-Payment Mainnet Smoke Test Box (0.01 Pi) -->
+        <div class="glass-card p-3.5 border border-emerald-500/30">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Mainnet Probe</span>
+                        <h3 id="micro-test-title" class="text-xs sm:text-sm font-bold text-white">Small Amount Payment Test (0.01 Pi)</h3>
+                    </div>
+                    <p id="micro-test-desc" class="text-[11px] text-slate-400 mt-1">
+                        Verify live U2A payment, /api/approve, and /api/complete with a minimal 0.01 Pi probe.
+                    </p>
+                </div>
+                <button type="button" id="micro-pay-btn" onclick="runMicroPaymentTest()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition shrink-0">
+                    Test 0.01 Pi
+                </button>
+            </div>
+            <div id="payment-trace-log" class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] font-mono text-slate-300">
+                Payment Trace: Idle
+            </div>
+        </div>
+
         <div id="plans-container" class="space-y-3"></div>
     </section>
 
@@ -271,7 +292,7 @@
             <span id="allocation-count" class="text-xs text-purple-300 font-semibold">0 active</span>
         </div>
 
-        <!-- Node Access Password Generator (inspired by VPS client area tools) -->
+        <!-- Node Access Password Generator -->
         <div class="glass-card p-4">
             <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2">
@@ -328,6 +349,8 @@
     </footer>
 
     <script>
+        const MICRO_TEST_AMOUNT = 0.01;
+
         const COMPUTE_PLANS = [
             {
                 id: "nano",
@@ -422,6 +445,14 @@
                 mktSub: "Pay in Pi • Monthly or Yearly Billing",
                 billingMonthly: "Monthly",
                 billingYearly: "Yearly (-20%)",
+                microTitle: "Small Amount Payment Test (0.01 Pi)",
+                microDesc: "Verify live U2A payment, /api/approve, and /api/complete with a minimal 0.01 Pi probe.",
+                microBtn: "Test 0.01 Pi",
+                traceIdle: "Payment Trace: Idle",
+                traceApproving: (id) => `Payment Trace: Approving (${id.slice(0, 10)}...)`,
+                traceCompleting: (tx) => `Payment Trace: Completing TXID (${tx.slice(0, 10)}...)`,
+                traceDone: (tx) => `Payment Trace: Completed OK • TXID ${tx.slice(0, 12)}...`,
+                traceErr: (step, msg) => `Payment Trace: Error at ${step} -> ${msg}`,
                 perMonth: "/ mo",
                 perYear: "/ yr",
                 subscribeBtn: "Subscribe",
@@ -460,12 +491,15 @@
                 alertApproveErr: "Payment approval error.",
                 alertCompleteErr: (msg) => "Completion Error: " + msg,
                 alertPaymentOk: (plan, cycleLbl) => `Subscription active (${cycleLbl}): ${plan}!`,
+                alertMicroOk: "0.01 Pi Mainnet payment approved & completed!",
                 alertCancelled: "Payment cancelled.",
                 alertPaymentErr: "Payment error.",
                 cardProviderBadge: "A2U Ready",
                 cardProviderRole: (owner) => `Operator: ${owner} • Expanded pool capacity`,
                 cardSubBadge: (cycleLbl) => `Active (${cycleLbl})`,
                 cardSubRole: (user) => `Subscribed by @${user}`,
+                cardProbeBadge: "Probe Verified",
+                cardProbeRole: (user) => `0.01 Pi Mainnet test by @${user}`,
                 cpuLbl: "CPU Telemetry:",
                 ramLbl: "RAM Telemetry:"
             },
@@ -511,6 +545,14 @@
                 mktSub: "الدفع بـ Pi • اشتراك شهري أو سنوي",
                 billingMonthly: "شهري",
                 billingYearly: "سنوي (-20%)",
+                microTitle: "اختبار دفع بمبلغ صغير (0.01 Pi)",
+                microDesc: "اختبر الدفع الفعلي على Mainnet ومساري /api/approve و /api/complete بمبلغ صغير 0.01 Pi.",
+                microBtn: "تجربة 0.01 Pi",
+                traceIdle: "تتبع الدفع: في وضع الانتظار",
+                traceApproving: (id) => `تتبع الدفع: اعتماد الدفع (${id.slice(0, 10)}...)`,
+                traceCompleting: (tx) => `تتبع الدفع: إتمام المعاملة TXID (${tx.slice(0, 10)}...)`,
+                traceDone: (tx) => `تتبع الدفع: مكتمل بنجاح • TXID ${tx.slice(0, 12)}...`,
+                traceErr: (step, msg) => `تتبع الدفع: خطأ في ${step} -> ${msg}`,
                 perMonth: "/ شهر",
                 perYear: "/ سنة",
                 subscribeBtn: "اشتراك بـ Pi",
@@ -549,12 +591,15 @@
                 alertApproveErr: "حدث خطأ أثناء اعتماد الدفع.",
                 alertCompleteErr: (msg) => "خطأ في إتمام الدفع: " + msg,
                 alertPaymentOk: (plan, cycleLbl) => `تم تفعيل الاشتراك (${cycleLbl}): ${plan}!`,
+                alertMicroOk: "تم اعتماد وإتمام دفعة الاختبار 0.01 Pi على Mainnet بنجاح!",
                 alertCancelled: "تم إلغاء عملية الدفع.",
                 alertPaymentErr: "حدث خطأ أثناء الدفع.",
                 cardProviderBadge: "جاهز لـ A2U",
                 cardProviderRole: (owner) => `المشغّل: ${owner} • دعم سعة المجمّع`,
                 cardSubBadge: (cycleLbl) => `نشط (${cycleLbl})`,
                 cardSubRole: (user) => `اشتراك بواسطة @${user}`,
+                cardProbeBadge: "اختبار ناجح",
+                cardProbeRole: (user) => `اختبار دفع 0.01 Pi بواسطة @${user}`,
                 cpuLbl: "قياس المعالج:",
                 ramLbl: "قياس الذاكرة:"
             },
@@ -600,6 +645,14 @@
                 mktSub: "使用 Pi 支付 • 月付或年付",
                 billingMonthly: "月付",
                 billingYearly: "年付 (-20%)",
+                microTitle: "小额支付测试（0.01 Pi）",
+                microDesc: "通过 0.01 Pi 小额测试验证主网 U2A 支付、/api/approve 与 /api/complete。",
+                microBtn: "测试 0.01 Pi",
+                traceIdle: "支付追踪：空闲",
+                traceApproving: (id) => `支付追踪：正在批准（${id.slice(0, 10)}...）`,
+                traceCompleting: (tx) => `支付追踪：正在完成 TXID（${tx.slice(0, 10)}...）`,
+                traceDone: (tx) => `支付追踪：已完成 • TXID ${tx.slice(0, 12)}...`,
+                traceErr: (step, msg) => `支付追踪：${step} 出错 -> ${msg}`,
                 perMonth: "/ 月",
                 perYear: "/ 年",
                 subscribeBtn: "Pi 订阅",
@@ -638,12 +691,15 @@
                 alertApproveErr: "支付批准出错。",
                 alertCompleteErr: (msg) => "完成支付出错：" + msg,
                 alertPaymentOk: (plan, cycleLbl) => `订阅已生效（${cycleLbl}）：${plan}！`,
+                alertMicroOk: "0.01 Pi 主网测试支付已批准并完成！",
                 alertCancelled: "支付已取消。",
                 alertPaymentErr: "支付出错。",
                 cardProviderBadge: "A2U 就绪",
                 cardProviderRole: (owner) => `运营方：${owner} • 已扩充算力池`,
                 cardSubBadge: (cycleLbl) => `已订阅 (${cycleLbl})`,
                 cardSubRole: (user) => `订阅者：@${user}`,
+                cardProbeBadge: "测试已通过",
+                cardProbeRole: (user) => `@${user} 的 0.01 Pi 主网测试`,
                 cpuLbl: "CPU 遥测：",
                 ramLbl: "内存遥测："
             },
@@ -689,6 +745,14 @@
                 mktSub: "Оплата в Pi • Ежемесячно или ежегодно",
                 billingMonthly: "Месяц",
                 billingYearly: "Год (-20%)",
+                microTitle: "Тест оплаты малой суммой (0.01 Pi)",
+                microDesc: "Проверьте платёж U2A в Mainnet, /api/approve и /api/complete на тестовой сумме 0.01 Pi.",
+                microBtn: "Тест 0.01 Pi",
+                traceIdle: "Трассировка платежа: ожидание",
+                traceApproving: (id) => `Трассировка: подтверждение (${id.slice(0, 10)}...)`,
+                traceCompleting: (tx) => `Трассировка: завершение TXID (${tx.slice(0, 10)}...)`,
+                traceDone: (tx) => `Трассировка: готово • TXID ${tx.slice(0, 12)}...`,
+                traceErr: (step, msg) => `Трассировка: ошибка на ${step} -> ${msg}`,
                 perMonth: "/ мес",
                 perYear: "/ год",
                 subscribeBtn: "Подписка за Pi",
@@ -727,12 +791,15 @@
                 alertApproveErr: "Ошибка подтверждения платежа.",
                 alertCompleteErr: (msg) => "Ошибка завершения платежа: " + msg,
                 alertPaymentOk: (plan, cycleLbl) => `Подписка активна (${cycleLbl}): ${plan}!`,
+                alertMicroOk: "Тестовый платёж 0.01 Pi в Mainnet подтверждён и завершён!",
                 alertCancelled: "Платёж отменён.",
                 alertPaymentErr: "Ошибка при оплате.",
                 cardProviderBadge: "Готово к A2U",
                 cardProviderRole: (owner) => `Оператор: ${owner} • Мощность пула увеличена`,
                 cardSubBadge: (cycleLbl) => `Активно (${cycleLbl})`,
                 cardSubRole: (user) => `Подписка @${user}`,
+                cardProbeBadge: "Тест пройден",
+                cardProbeRole: (user) => `Тест 0.01 Pi в Mainnet от @${user}`,
                 cpuLbl: "Телеметрия CPU:",
                 ramLbl: "Телеметрия RAM:"
             }
@@ -744,12 +811,19 @@
         let loggedPioneers = [];
         let isPiBrowserReady = false;
         let currentWalletDisplay = null;
+        let lastTraceMessage = null;
 
         let poolState = {
             availVcpu: 128,
             availRam: 512,
             loadPct: 34
         };
+
+        function setTrace(text) {
+            lastTraceMessage = text;
+            const el = document.getElementById("payment-trace-log");
+            if (el) el.innerText = text;
+        }
 
         function t(key, ...args) {
             const pack = I18N[currentLang] || I18N.en;
@@ -765,7 +839,7 @@
                 return '<svg class="w-4 h-4 text-fuchsia-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
             }
             if (iconName === "layers") {
-                return '<svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polyline><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>';
+                return '<svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>';
             }
             return '<svg class="w-4 h-4 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>';
         }
@@ -926,6 +1000,10 @@
             document.getElementById("mkt-sub").innerText = t("mktSub");
             document.getElementById("billing-monthly-btn").innerText = t("billingMonthly");
             document.getElementById("billing-yearly-btn").innerText = t("billingYearly");
+            document.getElementById("micro-test-title").innerText = t("microTitle");
+            document.getElementById("micro-test-desc").innerText = t("microDesc");
+            document.getElementById("micro-pay-btn").innerText = t("microBtn");
+            setTrace(lastTraceMessage || t("traceIdle"));
             renderComputePlans();
 
             document.getElementById("prov-title").innerText = t("provTitle");
@@ -1179,11 +1257,7 @@
             );
         }
 
-        async function subscribeComputePlan(planId, amount, vcpu, ram) {
-            const planObj = COMPUTE_PLANS.find((p) => p.id === planId) || COMPUTE_PLANS[0];
-            const planName = planObj.name[currentLang] || planObj.name.en;
-            const cycleLbl = billingCycle === "yearly" ? t("billingYearly") : t("billingMonthly");
-
+        async function executePiPayment({ amount, memo, metadata, onSuccess }) {
             if (!window.piUser) {
                 alert(t("alertNeedLogin"));
                 authenticateUser();
@@ -1198,22 +1272,32 @@
             try {
                 Pi.createPayment({
                     amount: amount,
-                    memo: `pispace ${planObj.id} (${billingCycle})`,
-                    metadata: { planId: planObj.id, billingCycle: billingCycle, project: "pispace", flow: "U2A" },
+                    memo: memo,
+                    metadata: metadata,
                 }, {
                     onReadyForServerApproval: async (paymentId) => {
+                        setTrace(t("traceApproving", paymentId));
                         try {
                             const res = await fetch('/api/approve', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({ paymentId })
                             });
-                            if (!res.ok) throw new Error("Approval failed");
+                            if (!res.ok) {
+                                let errMsg = "Approval failed";
+                                try {
+                                    const errData = await res.json();
+                                    if (errData.error) errMsg = errData.error;
+                                } catch (e) {}
+                                throw new Error(errMsg);
+                            }
                         } catch (e) {
-                            alert(t("alertApproveErr"));
+                            setTrace(t("traceErr", "/api/approve", e.message));
+                            alert(t("alertApproveErr") + " (" + e.message + ")");
                         }
                     },
                     onReadyForServerCompletion: async (paymentId, txid) => {
+                        setTrace(t("traceCompleting", txid));
                         try {
                             const res = await fetch('/api/complete', {
                                 method: 'POST',
@@ -1229,35 +1313,76 @@
                                 throw new Error(errorMsg);
                             }
 
-                            poolState.availVcpu = Math.max(vcpu, poolState.availVcpu - vcpu);
-                            poolState.availRam = Math.max(ram, poolState.availRam - ram);
-                            poolState.loadPct = Math.min(95, poolState.loadPct + 4);
-                            refreshCapacityBar();
-
-                            alert(t("alertPaymentOk", planName, cycleLbl));
-                            appendTelemetryCard(
-                                `${planName} (${amount} Pi)`,
-                                t("cardSubBadge", cycleLbl),
-                                t("cardSubRole", window.piUser.username),
-                                vcpu,
-                                ram,
-                                `TXID: ${txid.slice(0, 14)}...`
-                            );
-                            switchTab('dashboard');
+                            setTrace(t("traceDone", txid));
+                            if (typeof onSuccess === "function") {
+                                onSuccess(paymentId, txid);
+                            }
                         } catch (e) {
+                            setTrace(t("traceErr", "/api/complete", e.message));
                             alert(t("alertCompleteErr", e.message));
                         }
                     },
                     onCancel: () => {
+                        setTrace(t("alertCancelled"));
                         alert(t("alertCancelled"));
                     },
-                    onError: () => {
+                    onError: (error) => {
+                        setTrace(t("traceErr", "Pi SDK", error?.message || "Payment error"));
                         alert(t("alertPaymentErr"));
                     }
                 });
             } catch (error) {
                 console.error(error);
+                setTrace(t("traceErr", "Init", error?.message || "Error"));
             }
+        }
+
+        async function runMicroPaymentTest() {
+            await executePiPayment({
+                amount: MICRO_TEST_AMOUNT,
+                memo: "pispace Mainnet 0.01 Pi payment verification",
+                metadata: { type: "mainnet_probe", amount: MICRO_TEST_AMOUNT, project: "pispace", flow: "U2A" },
+                onSuccess: (_paymentId, txid) => {
+                    alert(t("alertMicroOk"));
+                    appendTelemetryCard(
+                        `Mainnet Probe (${MICRO_TEST_AMOUNT} Pi)`,
+                        t("cardProbeBadge"),
+                        t("cardProbeRole", window.piUser.username),
+                        2,
+                        4,
+                        `TXID: ${txid.slice(0, 14)}...`
+                    );
+                }
+            });
+        }
+
+        async function subscribeComputePlan(planId, amount, vcpu, ram) {
+            const planObj = COMPUTE_PLANS.find((p) => p.id === planId) || COMPUTE_PLANS[0];
+            const planName = planObj.name[currentLang] || planObj.name.en;
+            const cycleLbl = billingCycle === "yearly" ? t("billingYearly") : t("billingMonthly");
+
+            await executePiPayment({
+                amount: amount,
+                memo: `pispace ${planObj.id} (${billingCycle})`,
+                metadata: { planId: planObj.id, billingCycle: billingCycle, project: "pispace", flow: "U2A" },
+                onSuccess: (_paymentId, txid) => {
+                    poolState.availVcpu = Math.max(vcpu, poolState.availVcpu - vcpu);
+                    poolState.availRam = Math.max(ram, poolState.availRam - ram);
+                    poolState.loadPct = Math.min(95, poolState.loadPct + 4);
+                    refreshCapacityBar();
+
+                    alert(t("alertPaymentOk", planName, cycleLbl));
+                    appendTelemetryCard(
+                        `${planName} (${amount} Pi)`,
+                        t("cardSubBadge", cycleLbl),
+                        t("cardSubRole", window.piUser.username),
+                        vcpu,
+                        ram,
+                        `TXID: ${txid.slice(0, 14)}...`
+                    );
+                    switchTab('dashboard');
+                }
+            });
         }
 
         window.onload = initPi;
