@@ -82,6 +82,47 @@
         </p>
     </section>
 
+    <!-- Domain Linking Status Section -->
+    <section id="domain-status-section" class="accent-card p-4 mb-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <div>
+                <span class="text-[10px] uppercase tracking-wider text-purple-300 font-semibold">Domain Claim &amp; Linking Status</span>
+                <h2 class="text-sm sm:text-base font-bold text-white">pispace.pi ↔ pispace-mainnet.vercel.app</h2>
+            </div>
+            <span id="domain-claim-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold">
+                Pending 5 KYC Pioneers
+            </span>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            Target deadline for tentative domain claim &amp; utility verification: <strong class="text-purple-200">December 19, 2026</strong>. Connected Pi app must complete setup checklist, engage at least <strong class="text-white">5 unique KYC-approved Pioneers</strong>, and maintain real utility.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2 text-[11px] mb-3">
+            <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+                <div class="text-slate-400">Setup Checklist</div>
+                <div class="text-emerald-300 font-semibold mt-0.5">Auth &amp; SDK Ready</div>
+            </div>
+            <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+                <div class="text-slate-400">KYC Pioneers</div>
+                <div id="kyc-progress-text" class="text-amber-300 font-semibold mt-0.5">0 / 5 Logged</div>
+            </div>
+            <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+                <div class="text-slate-400">Utility &amp; Policy</div>
+                <div class="text-sky-300 font-semibold mt-0.5">DePIN + Policy</div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-purple-500/20">
+            <span id="domain-visit-note" class="text-[11px] text-slate-300">
+                Sign in inside Pi Browser to record your session toward domain readiness.
+            </span>
+            <button id="record-kyc-btn" onclick="recordPioneerEngagement()" class="text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg font-bold transition">
+                Log Pioneer Visit
+            </button>
+        </div>
+    </section>
+
     <!-- Navigation Tabs -->
     <nav class="grid grid-cols-4 gap-1.5 mb-5 text-xs font-semibold">
         <button id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
@@ -213,9 +254,44 @@
 
     <script>
         let activeCount = 0;
+        let loggedPioneers = [];
 
         function updateAllocationCounter() {
             document.getElementById('allocation-count').innerText = `${activeCount} active`;
+        }
+
+        function refreshDomainStatusUI() {
+            const count = loggedPioneers.length;
+            const progressEl = document.getElementById('kyc-progress-text');
+            const badgeEl = document.getElementById('domain-claim-badge');
+            const noteEl = document.getElementById('domain-visit-note');
+
+            progressEl.innerText = `${count} / 5 Logged`;
+            if (count >= 5) {
+                progressEl.className = "text-emerald-300 font-semibold mt-0.5";
+                badgeEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold";
+                badgeEl.innerText = "5+ Pioneer Checkpoints Reached";
+                noteEl.innerText = `Recorded ${count} unique sessions (${loggedPioneers.join(", ")}). Ready to submit domain claim in Pi Browser.`;
+            } else {
+                progressEl.className = "text-amber-300 font-semibold mt-0.5";
+                badgeEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold";
+                badgeEl.innerText = "Pending 5 KYC Pioneers";
+            }
+        }
+
+        function recordPioneerEngagement() {
+            const noteEl = document.getElementById('domain-visit-note');
+            if (!window.piUser || !window.piUser.username) {
+                noteEl.innerText = "Sign in with Pi first so your username can be logged.";
+                authenticateUser();
+                return;
+            }
+
+            const uname = `@${window.piUser.username}`;
+            if (!loggedPioneers.includes(uname)) {
+                loggedPioneers.push(uname);
+            }
+            refreshDomainStatusUI();
         }
 
         function setStatus(msg, colorClass) {
@@ -283,14 +359,20 @@
                     window.piUser = data;
                     window.piAuth = auth;
 
-                    const walletAddr = auth.user?.wallet_address || data.wallet_address || "Authorized via Pi SDK";
-                    const shortWallet = walletAddr.length > 14
+                    const walletAddr = auth.user?.wallet_address || data.wallet_address || "Pi SDK Active";
+                    const shortWallet = walletAddr.length > 16
                         ? `${walletAddr.slice(0, 6)}...${walletAddr.slice(-6)}`
                         : walletAddr;
 
                     document.getElementById('wallet-preview').innerText = `Wallet: ${shortWallet}`;
                     setStatus(`Hi, ${data.username}`, 'bg-green-800');
                     document.getElementById('login-btn').classList.add('hidden');
+
+                    const uname = `@${data.username}`;
+                    if (!loggedPioneers.includes(uname)) {
+                        loggedPioneers.push(uname);
+                    }
+                    refreshDomainStatusUI();
                 } else {
                     showLoginBtn("Auth Failed");
                 }
