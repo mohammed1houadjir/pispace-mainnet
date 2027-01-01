@@ -1137,6 +1137,19 @@
             }
         }
 
+        let visitRecordedThisSession = false;
+        function recordVisitOnce(accessToken) {
+            // Automatic visitor registry: once per session, silent on
+            // failure so a missing registry never breaks the app.
+            if (visitRecordedThisSession || !accessToken) return;
+            visitRecordedThisSession = true;
+            fetch('/api/visit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ accessToken })
+            }).catch(() => {});
+        }
+
         async function authenticateUser(authTimeout) {
             setStatus(t("authAuthenticating"), 'bg-purple-900');
             document.getElementById('login-btn').classList.add('hidden');
@@ -1170,6 +1183,7 @@
                         loggedPioneers.push(uname);
                     }
                     refreshDomainStatusUI();
+                    recordVisitOnce(accessToken);
                 } else {
                     showLoginBtn("authFailed");
                 }
