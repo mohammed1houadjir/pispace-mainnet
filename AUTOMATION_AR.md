@@ -75,3 +75,19 @@
 (`DATABASE_URL` أو `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`)، provisioning
 فعلي، اعتماد Outgoing لدفع A2U، ووكيل قياس لنبضات `POST /api/telemetry`.
 نقطة الربط جاهزة: `Store.sync(state)` موثقة في الكود.
+
+## سجل الزوار الأوتوماتيكي (2027-01-01)
+
+لكي نعرف من دخل ومن لم يدخل: بعد نجاح مصادقة Pi يرسل التطبيق الزيارة
+مرة واحدة في الجلسة إلى `POST /api/visit`، فيتحقق الخادم من التوكن عبر
+`https://api.minepi.com/v2/me` ويسجل اسم المستخدم ووقت أول زيارة وآخر
+زيارة وعدد الزيارات في جدول `pispace_visitors`. لا يُخزن التوكن ولا عنوان
+المحفظة. القائمة عند `GET /api/visitors` محمية بترويسة `x-admin-token`
+تطابق متغير `ADMIN_TOKEN`. إن غابت المتغيرات يرد الخادم بحالة واضحة
+ولا يتعطل التطبيق.
+
+**خطوة محمد الوحيدة:** إنشاء مشروع Supabase مجاني، تشغيل ملف
+`supabase-visitors.sql` في SQL Editor، ثم وضع ثلاثة متغيرات في Vercel
+بيده دون إرسال قيمها لأحد: `SUPABASE_URL` و`SUPABASE_SERVICE_ROLE_KEY`
+و`ADMIN_TOKEN` (قيمة يختارها بنفسه). بعدها يعمل السجل أوتوماتيكيًا مع
+أول نشر، ويُقرأ العدد والأسماء من `/api/visitors` بالترويسة.
