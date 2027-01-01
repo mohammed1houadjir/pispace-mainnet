@@ -14,16 +14,16 @@ export function buildVisitRow(existing, username, nowIso) {
     if (existing && existing.username === username) {
         return {
             username,
-            first_visit_at: existing.first_visit_at || nowIso,
-            last_visit_at: nowIso,
-            visit_count: (Number(existing.visit_count) || 0) + 1
+            first_visit: existing.first_visit || nowIso,
+            last_visit: nowIso,
+            visits: (Number(existing.visits) || 0) + 1
         };
     }
     return {
         username,
-        first_visit_at: nowIso,
-        last_visit_at: nowIso,
-        visit_count: 1
+        first_visit: nowIso,
+        last_visit: nowIso,
+        visits: 1
     };
 }
 
@@ -67,7 +67,7 @@ export default async function handler(req, res) {
         const headers = supabaseHeaders(serviceKey);
 
         const getRes = await fetch(
-            `${base}/rest/v1/pispace_visitors?username=eq.${encodeURIComponent(username)}&select=username,first_visit_at,last_visit_at,visit_count`,
+            `${base}/rest/v1/pispace_visitors?username=eq.${encodeURIComponent(username)}&select=username,first_visit,last_visit,visits`,
             { method: 'GET', headers });
         const rows = await getRes.json().catch(() => null);
         if (!getRes.ok || !Array.isArray(rows)) {
@@ -86,9 +86,9 @@ export default async function handler(req, res) {
         return res.status(200).json({
             recorded: true,
             username,
-            visit_count: row.visit_count,
-            first_visit_at: row.first_visit_at,
-            last_visit_at: row.last_visit_at
+            visits: row.visits,
+            first_visit: row.first_visit,
+            last_visit: row.last_visit
         });
     } catch (error) {
         console.error('Visit handler exception:', error);
