@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     }
 
     try {
-        const base = supabaseUrl.replace(/\/+$/, '');
+        const base = supabaseUrl.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
         const listRes = await fetch(
             `${base}/rest/v1/pispace_visitors?select=username,first_visit,last_visit,visits&order=last_visit.desc&limit=500`,
             {
