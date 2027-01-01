@@ -71,7 +71,7 @@ export default async function handler(req, res) {
             { method: 'GET', headers });
         const rows = await getRes.json().catch(() => null);
         if (!getRes.ok || !Array.isArray(rows)) {
-            return res.status(502).json({ recorded: false, error: 'Visitor registry unavailable', stage: 'read', supabaseStatus: getRes.status });
+            console.error('visit registry read failed', getRes.status); return res.status(502).json({ recorded: false, error: 'Visitor registry unavailable', stage: 'read', supabaseStatus: getRes.status });
         }
 
         const row = buildVisitRow(rows[0] || null, username, new Date().toISOString());
@@ -81,7 +81,7 @@ export default async function handler(req, res) {
             body: JSON.stringify(row)
         });
         if (!upsertRes.ok) {
-            return res.status(502).json({ recorded: false, error: 'Visitor registry unavailable', stage: 'write', supabaseStatus: upsertRes.status });
+            console.error('visit registry write failed', upsertRes.status); return res.status(502).json({ recorded: false, error: 'Visitor registry unavailable', stage: 'write', supabaseStatus: upsertRes.status });
         }
         return res.status(200).json({
             recorded: true,
