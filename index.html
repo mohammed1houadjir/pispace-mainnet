@@ -82,29 +82,67 @@
             </div>
         </div>
 
-        <div id="session-meta" class="mt-2.5 pt-2.5 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-400">
-            <span id="wallet-preview">Wallet: Not connected yet</span>
-            <span id="env-badge" class="text-amber-300">Checking Pi Browser...</span>
-        </div>
     </header>
 
+
+    <section class="accent-card p-4 mb-4 text-center">
+        <p id="hero-line" class="text-sm sm:text-base font-bold text-white leading-relaxed">Rent a server and pay with Pi — plans start at 10 Pi/month.</p>
+        <button type="button" id="hero-cta" onclick="switchTab('marketplace');document.getElementById('plans-container').scrollIntoView({behavior:'smooth'})" class="btn-primary mt-3 px-5 py-2.5 rounded-xl text-sm font-bold text-white">See plans</button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="grid grid-cols-4 gap-1.5 mb-5 text-xs font-semibold">
+        <button type="button" id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
+            Compute Plans
+        </button>
+        <button type="button" id="tab-btn-provider" onclick="switchTab('provider')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+            Provider
+        </button>
+        <button type="button" id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+            Dashboard
+        </button>
+        <button type="button" id="tab-btn-architecture" onclick="switchTab('architecture')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
+            Why Pi Next
+        </button>
+    </nav>
+
+    <!-- Tab 1: Decentralized VPS Marketplace & Subscriptions (U2A) -->
+    <section id="marketplace" class="space-y-3.5">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+                <h2 id="mkt-title" class="text-base font-bold text-slate-100">Compute Plans &amp; Subscriptions</h2>
+                <p id="mkt-sub" class="text-[11px] text-slate-400">Pay in Pi • Monthly or Yearly Billing</p>
+            </div>
+
+            <!-- Billing Cycle Toggle: Monthly vs Yearly -->
+            <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1 text-xs font-semibold">
+                <button type="button" id="billing-monthly-btn" onclick="setBillingCycle('monthly')" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white transition">
+                    Monthly
+                </button>
+                <button type="button" id="billing-yearly-btn" onclick="setBillingCycle('yearly')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
+                    Yearly (-20%)
+                </button>
+            </div>
+        </div>
+
+        <div id="plans-container" class="space-y-3"></div>
     <!-- Live Compute Power & Capacity Bar -->
-    <section id="live-compute-bar" class="glass-card p-4 mb-4">
+    <section id="live-compute-bar" class="glass-card p-3 mt-3">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
             <div class="flex items-center gap-2">
                 <svg class="w-5 h-5 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M3 12h4l3-7 4 14 3-7h4"></path>
                 </svg>
                 <div>
-                    <span id="cap-kicker" class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Live Network Compute Pool</span>
-                    <h2 id="cap-title" class="text-sm sm:text-base font-bold text-white">Available Compute Power</h2>
+                    <span id="cap-kicker" class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Registered capacity</span>
+                    <h2 id="cap-title" class="text-sm sm:text-base font-bold text-white">Capacity from registered nodes</h2>
                 </div>
             </div>
             <div class="flex items-center gap-2">
                 <span id="cap-live-dot" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-semibold">
-                    ● Live Telemetry
+                    ● Local registry
                 </span>
-                <button type="button" id="boost-cap-btn" onclick="boostNetworkCapacity()" class="inline-flex items-center gap-1 text-[11px] bg-slate-800 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/30 px-2.5 py-1 rounded-lg font-semibold transition">
+                <button type="button" id="boost-cap-btn" onclick="boostNetworkCapacity()" class="hidden inline-flex items-center gap-1 text-[11px] bg-slate-800 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/30 px-2.5 py-1 rounded-lg font-semibold transition">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                         <path d="M12 5v14M5 12h14"></path>
                     </svg>
@@ -116,23 +154,153 @@
         <div class="grid grid-cols-3 gap-2 text-[11px] mb-2.5">
             <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
                 <div id="cap-lbl-vcpu" class="text-slate-400">Available vCPU</div>
-                <div id="cap-val-vcpu" class="text-sm font-bold text-purple-300 mt-0.5">128 vCPU</div>
+                <div id="cap-val-vcpu" class="text-sm font-bold text-purple-300 mt-0.5">0 vCPU</div>
             </div>
             <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
                 <div id="cap-lbl-ram" class="text-slate-400">Available RAM</div>
-                <div id="cap-val-ram" class="text-sm font-bold text-sky-300 mt-0.5">512 GB</div>
+                <div id="cap-val-ram" class="text-sm font-bold text-sky-300 mt-0.5">0 GB</div>
             </div>
             <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-                <div id="cap-lbl-util" class="text-slate-400">Pool Load</div>
-                <div id="cap-val-util" class="text-sm font-bold text-emerald-300 mt-0.5">34%</div>
+                <div id="cap-lbl-util" class="text-slate-400">Registered nodes</div>
+                <div id="cap-val-util" class="text-sm font-bold text-emerald-300 mt-0.5">0</div>
             </div>
         </div>
 
         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div id="cap-progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-emerald-400 transition-all duration-500" style="width: 34%;"></div>
+            <div id="cap-progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+    </section>
+        <p id="cap-empty-note" class="text-[11px] text-slate-400 mt-2"></p>
+    </section>
+        <details class="glass-card p-3.5 mt-3">
+            <summary id="advanced-tools-label" class="text-xs font-bold text-slate-200 cursor-pointer">Advanced tools</summary>
+            <div class="mt-3">
+        <!-- Micro-Payment Mainnet Smoke Test Box (0.01 Pi) -->
+        <div class="glass-card p-3.5 border border-emerald-500/30">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Mainnet Probe</span>
+                        <h3 id="micro-test-title" class="text-xs sm:text-sm font-bold text-white">Small Amount Payment Test (0.01 Pi)</h3>
+                    </div>
+                    <p id="micro-test-desc" class="text-[11px] text-slate-400 mt-1">
+                        Verify live U2A payment, /api/approve, and /api/complete with a minimal 0.01 Pi probe.
+                    </p>
+                </div>
+                <button type="button" id="micro-pay-btn" onclick="runMicroPaymentTest()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition shrink-0">
+                    Test 0.01 Pi
+                </button>
+            </div>
+            <div id="payment-trace-log" class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] font-mono text-slate-300">
+                Payment Trace: Idle
+            </div>
+        </div>
+
+            </div>
+        </details>
+    </section>
+
+    <!-- Tab 2: Node Provider Portal (Idle Hardware & A2U Rewards) -->
+    <section id="provider" class="hidden space-y-4">
+        <div class="glass-card p-5">
+            <div class="flex justify-between items-center gap-2 mb-1">
+                <h2 id="prov-title" class="text-base font-bold text-purple-300">Hardware Provider Portal (A2U Ready)</h2>
+                <span id="prov-badge" class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">Earn Pi</span>
+            </div>
+            <p id="prov-desc" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                Register idle hardware. Saved on this device; rewards need Pi approval and shared storage.
+            </p>
+
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label id="prov-lbl-alias" for="node-alias" class="block text-xs text-slate-300 mb-1">Node Identifier</label>
+                    <input id="node-alias" type="text" placeholder="e.g. pispace-node-eu-01" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label id="prov-lbl-vcpu" for="node-vcpu" class="block text-xs text-slate-300 mb-1">Allocated vCPU</label>
+                        <select id="node-vcpu" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                            <option value="2">2 vCPU</option>
+                            <option value="4" selected>4 vCPU</option>
+                            <option value="8">8 vCPU</option>
+                            <option value="16">16 vCPU</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="prov-lbl-ram" for="node-ram" class="block text-xs text-slate-300 mb-1">Allocated RAM</label>
+                        <select id="node-ram" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                            <option value="4">4 GB RAM</option>
+                            <option value="16" selected>16 GB RAM</option>
+                            <option value="32">32 GB RAM</option>
+                            <option value="64">64 GB RAM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="prov-submit-btn" onclick="registerNode()" class="btn-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                Register Idle Hardware Node
+            </button>
+
+            <div id="provider-feedback" class="hidden mt-3 p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-200"></div>
         </div>
     </section>
 
+    <!-- Tab 3: Live Dashboard & Telemetry + Access Key Generator -->
+    <section id="dashboard" class="hidden space-y-3.5">
+        <div class="flex justify-between items-center">
+            <h2 id="dash-title" class="text-base font-bold text-slate-100">My servers</h2>
+            <span id="allocation-count" class="text-xs text-purple-300 font-semibold">0 active</span>
+        </div>
+
+        <div id="deployedInstances" class="space-y-3">
+            <div id="dash-empty-card" class="glass-card p-6 text-center">
+                <p id="dash-empty-title" class="text-sm text-slate-300 font-medium">No active nodes or VPS instances yet</p>
+                <p id="dash-empty-sub" class="text-xs text-slate-400 mt-1">Subscribe to a plan or add your device — it will appear here and stay after refresh.</p>
+            </div>
+        </div>
+        <details class="glass-card p-3.5">
+            <summary id="advanced-tools-label-2" class="text-xs font-bold text-slate-200 cursor-pointer">Advanced tools</summary>
+            <div class="mt-3">
+        <!-- Node Access Password Generator -->
+        <div class="glass-card p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                    </svg>
+                    <h3 id="pwd-gen-title" class="text-xs sm:text-sm font-bold text-purple-200">Generate Node Access Secret</h3>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <label id="pwd-len-label" for="pwd-length">Len:</label>
+                    <input id="pwd-length" type="number" min="12" max="64" value="18" class="w-14 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-xs text-white text-center">
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <input id="pwd-output" type="text" readonly value="" placeholder="Click Generate" class="flex-1 bg-slate-950/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-emerald-300">
+                <button type="button" id="pwd-gen-btn" onclick="generateNodePassword()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg font-semibold transition">
+                    Generate
+                </button>
+                <button type="button" id="pwd-copy-btn" onclick="copyNodePassword()" class="inline-flex items-center gap-1 text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg font-semibold transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="pwd-copy-label">Copy</span>
+                </button>
+            </div>
+        </div>
+
+            </div>
+        </details>
+    </section>
+
+    <!-- Tab 4: Problem, Solution & Pi Next Fit -->
+    <section id="architecture" class="hidden space-y-3">
+        <details class="glass-card p-3.5">
+            <summary id="about-details-label" class="text-xs font-bold text-slate-200 cursor-pointer">About pispace &amp; domain status</summary>
+            <div class="mt-3 space-y-3">
     <!-- Domain Linking Status Section -->
     <section id="domain-status-section" class="accent-card p-4 mb-4">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
@@ -180,158 +348,6 @@
         </div>
     </section>
 
-    <!-- Navigation Tabs -->
-    <nav class="grid grid-cols-4 gap-1.5 mb-5 text-xs font-semibold">
-        <button type="button" id="tab-btn-marketplace" onclick="switchTab('marketplace')" class="py-2.5 px-2 bg-purple-600 text-white rounded-xl transition">
-            Compute Plans
-        </button>
-        <button type="button" id="tab-btn-provider" onclick="switchTab('provider')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
-            Provider
-        </button>
-        <button type="button" id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
-            Dashboard
-        </button>
-        <button type="button" id="tab-btn-architecture" onclick="switchTab('architecture')" class="py-2.5 px-2 bg-slate-800/90 text-slate-300 hover:bg-slate-800 rounded-xl transition">
-            Why Pi Next
-        </button>
-    </nav>
-
-    <!-- Tab 1: Decentralized VPS Marketplace & Subscriptions (U2A) -->
-    <section id="marketplace" class="space-y-3.5">
-        <div class="flex flex-wrap justify-between items-center gap-2">
-            <div>
-                <h2 id="mkt-title" class="text-base font-bold text-slate-100">Compute Plans &amp; Subscriptions</h2>
-                <p id="mkt-sub" class="text-[11px] text-slate-400">Pay in Pi • Monthly or Yearly Billing</p>
-            </div>
-
-            <!-- Billing Cycle Toggle: Monthly vs Yearly -->
-            <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1 text-xs font-semibold">
-                <button type="button" id="billing-monthly-btn" onclick="setBillingCycle('monthly')" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white transition">
-                    Monthly
-                </button>
-                <button type="button" id="billing-yearly-btn" onclick="setBillingCycle('yearly')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
-                    Yearly (-20%)
-                </button>
-            </div>
-        </div>
-
-        <!-- Micro-Payment Mainnet Smoke Test Box (0.01 Pi) -->
-        <div class="glass-card p-3.5 border border-emerald-500/30">
-            <div class="flex flex-wrap justify-between items-center gap-2">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Mainnet Probe</span>
-                        <h3 id="micro-test-title" class="text-xs sm:text-sm font-bold text-white">Small Amount Payment Test (0.01 Pi)</h3>
-                    </div>
-                    <p id="micro-test-desc" class="text-[11px] text-slate-400 mt-1">
-                        Verify live U2A payment, /api/approve, and /api/complete with a minimal 0.01 Pi probe.
-                    </p>
-                </div>
-                <button type="button" id="micro-pay-btn" onclick="runMicroPaymentTest()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition shrink-0">
-                    Test 0.01 Pi
-                </button>
-            </div>
-            <div id="payment-trace-log" class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] font-mono text-slate-300">
-                Payment Trace: Idle
-            </div>
-        </div>
-
-        <div id="plans-container" class="space-y-3"></div>
-    </section>
-
-    <!-- Tab 2: Node Provider Portal (Idle Hardware & A2U Rewards) -->
-    <section id="provider" class="hidden space-y-4">
-        <div class="glass-card p-5">
-            <div class="flex justify-between items-center gap-2 mb-1">
-                <h2 id="prov-title" class="text-base font-bold text-purple-300">Hardware Provider Portal (A2U Ready)</h2>
-                <span id="prov-badge" class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">Earn Pi</span>
-            </div>
-            <p id="prov-desc" class="text-xs text-slate-400 mb-4 leading-relaxed">
-                Contribute idle hardware to expand live pool capacity and track A2U reward eligibility.
-            </p>
-
-            <div class="space-y-3 mb-4">
-                <div>
-                    <label id="prov-lbl-alias" for="node-alias" class="block text-xs text-slate-300 mb-1">Node Identifier</label>
-                    <input id="node-alias" type="text" placeholder="e.g. pispace-node-eu-01" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label id="prov-lbl-vcpu" for="node-vcpu" class="block text-xs text-slate-300 mb-1">Allocated vCPU</label>
-                        <select id="node-vcpu" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
-                            <option value="2">2 vCPU</option>
-                            <option value="4" selected>4 vCPU</option>
-                            <option value="8">8 vCPU</option>
-                            <option value="16">16 vCPU</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label id="prov-lbl-ram" for="node-ram" class="block text-xs text-slate-300 mb-1">Allocated RAM</label>
-                        <select id="node-ram" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
-                            <option value="4">4 GB RAM</option>
-                            <option value="16" selected>16 GB RAM</option>
-                            <option value="32">32 GB RAM</option>
-                            <option value="64">64 GB RAM</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <button type="button" id="prov-submit-btn" onclick="registerNode()" class="btn-primary w-full py-3 rounded-xl text-sm font-bold text-white">
-                Register Idle Hardware Node
-            </button>
-
-            <div id="provider-feedback" class="hidden mt-3 p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-200"></div>
-        </div>
-    </section>
-
-    <!-- Tab 3: Live Dashboard & Telemetry + Access Key Generator -->
-    <section id="dashboard" class="hidden space-y-3.5">
-        <div class="flex justify-between items-center">
-            <h2 id="dash-title" class="text-base font-bold text-slate-100">Live Servers &amp; Telemetry</h2>
-            <span id="allocation-count" class="text-xs text-purple-300 font-semibold">0 active</span>
-        </div>
-
-        <!-- Node Access Password Generator -->
-        <div class="glass-card p-4">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-purple-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="4" y="11" width="16" height="9" rx="2"></rect>
-                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-                    </svg>
-                    <h3 id="pwd-gen-title" class="text-xs sm:text-sm font-bold text-purple-200">Generate Node Access Secret</h3>
-                </div>
-                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-                    <label id="pwd-len-label" for="pwd-length">Len:</label>
-                    <input id="pwd-length" type="number" min="12" max="64" value="18" class="w-14 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-xs text-white text-center">
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <input id="pwd-output" type="text" readonly value="" placeholder="Click Generate" class="flex-1 bg-slate-950/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-emerald-300">
-                <button type="button" id="pwd-gen-btn" onclick="generateNodePassword()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg font-semibold transition">
-                    Generate
-                </button>
-                <button type="button" id="pwd-copy-btn" onclick="copyNodePassword()" class="inline-flex items-center gap-1 text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg font-semibold transition">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span id="pwd-copy-label">Copy</span>
-                </button>
-            </div>
-        </div>
-
-        <div id="deployedInstances" class="space-y-3">
-            <div id="dash-empty-card" class="glass-card p-6 text-center">
-                <p id="dash-empty-title" class="text-sm text-slate-300 font-medium">No active nodes or VPS instances yet</p>
-                <p id="dash-empty-sub" class="text-xs text-slate-400 mt-1">Subscribe to a compute plan or register a hardware node to inspect live CPU &amp; RAM telemetry.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tab 4: Problem, Solution & Pi Next Fit -->
-    <section id="architecture" class="hidden space-y-3">
         <div class="glass-card p-4">
             <h2 id="arch-title" class="text-sm font-bold text-purple-300 mb-1.5">Why pispace Fits Pi Next</h2>
             <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
@@ -340,12 +356,18 @@
                 <li id="arch-b3"><strong class="text-white">Developer &amp; Mainnet Ready:</strong> Pi Auth, U2A/A2U payment flows, and pispace.pi domain workflow.</li>
             </ul>
         </div>
+            </div>
+        </details>
     </section>
 
     <!-- Footer -->
     <footer class="mt-8 pt-4 border-t border-slate-800/80 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-400">
         <span id="footer-brand">pispace • Decentralized Cloud on Pi</span>
-        <a id="footer-policy" href="/privacy-policy.html" class="text-purple-300 hover:underline">Privacy Policy</a>
+        <span class="flex gap-3"><a id="footer-policy" href="/privacy-policy.html" class="text-purple-300 hover:underline">Privacy Policy</a><a id="footer-terms" href="/terms.html" class="text-purple-300 hover:underline">Terms</a></span>
+        <div id="session-meta" class="mt-2.5 pt-2.5 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-400">
+            <span id="wallet-preview">Wallet: Not connected yet</span>
+            <span id="env-badge" class="text-amber-300">Checking Pi Browser...</span>
+        </div>
     </footer>
 
     <script>
@@ -416,9 +438,9 @@
                 envChecking: "Checking Pi Browser...",
                 envReady: "Pi Browser Ready",
                 envOutside: "Open in Pi Browser for Pi SDK",
-                capKicker: "Live Network Compute Pool",
+                capKicker: "Registered capacity",
                 capTitle: "Available Compute Power",
-                capLiveDot: "● Live Telemetry",
+                capLiveDot: "● Local registry",
                 boostBtn: "+ Add Compute",
                 capLblVcpu: "Available vCPU",
                 capLblRam: "Available RAM",
@@ -437,10 +459,10 @@
                 domainNoteNeedLogin: "Sign in with Pi first so your username can be logged.",
                 domainNoteReached: (n, list) => `Recorded ${n} unique sessions (${list}). Ready to submit domain claim in Pi Browser.`,
                 logVisitBtn: "Log Pioneer Visit",
-                tabMkt: "Compute Plans",
-                tabProv: "Provider",
-                tabDash: "Dashboard",
-                tabArch: "Why Pi Next",
+                tabMkt: "Plans",
+                tabProv: "Add your device",
+                tabDash: "My servers",
+                tabArch: "About",
                 mktTitle: "Compute Plans & Subscriptions",
                 mktSub: "Pay in Pi • Monthly or Yearly Billing",
                 billingMonthly: "Monthly",
@@ -458,14 +480,14 @@
                 subscribeBtn: "Subscribe",
                 provTitle: "Hardware Provider Portal (A2U Ready)",
                 provBadge: "Earn Pi",
-                provDesc: "Contribute idle hardware to expand live pool capacity and track A2U reward eligibility.",
+                provDesc: "Register idle hardware. Saved on this device; rewards need Pi approval and shared storage.",
                 provLblAlias: "Node Identifier",
                 provPlaceholder: "e.g. pispace-node-eu-01",
                 provLblVcpu: "Allocated vCPU",
                 provLblRam: "Allocated RAM",
                 provSubmit: "Register Idle Hardware Node",
                 provFeedback: (alias, vcpu, ram, owner) => `Node "${alias}" (${vcpu} vCPU, ${ram} GB RAM) added to pool & A2U tracking (${owner}).`,
-                dashTitle: "Live Servers & Telemetry",
+                dashTitle: "My servers",
                 pwdGenTitle: "Generate Node Access Secret",
                 pwdLenLabel: "Len:",
                 pwdGenBtn: "Generate",
@@ -473,7 +495,7 @@
                 pwdCopiedBtn: "Copied",
                 activeSuffix: "active",
                 dashEmptyTitle: "No active nodes or VPS instances yet",
-                dashEmptySub: "Subscribe to a compute plan or register a hardware node to inspect live CPU & RAM telemetry.",
+                dashEmptySub: "Subscribe to a plan or add your device — it will appear here and stay after refresh.",
                 archTitle: "Why pispace Fits Pi Next",
                 archB1: '<strong class="text-white">Real DePIN Utility:</strong> Distributed compute & VPS for websites, bots, and data workloads paid in Pi.',
                 archB2: '<strong class="text-white">Solves Cloud Barriers:</strong> Removes centralized monopolies, high fiat costs, and idle hardware waste.',
@@ -501,7 +523,28 @@
                 cardProbeBadge: "Probe Verified",
                 cardProbeRole: (user) => `0.01 Pi Mainnet test by @${user}`,
                 cpuLbl: "CPU Telemetry:",
-                ramLbl: "RAM Telemetry:"
+                ramLbl: "RAM Telemetry:",
+                heroLine: "Rent a server and pay with Pi — plans start at 10 Pi/month.",
+                heroCta: "See plans",
+                advancedTools: "Advanced tools",
+                aboutDetails: "About pispace & domain status",
+                footerTerms: "Terms",
+                capKickerSimple: "Registered capacity",
+                capTitleSimple: "Capacity from registered nodes",
+                capDotSimple: "● Local registry",
+                capLblNodes: "Registered nodes",
+                capEmpty: "No nodes registered yet — add your device to grow capacity. Saved on this device.",
+                capSaved: "Saved on this device until shared storage is connected.",
+                provTitleSimple: "Add your device",
+                provDescSimple: "Register idle hardware. It is saved on this device and counts toward shown capacity; rewards need Pi approval and shared storage.",
+                dashTitleSimple: "My servers",
+                dashEmptySubSimple: "Subscribe to a plan or add your device — it will appear here and stay after refresh.",
+                subExpires: (d) => `Expires: ${d}`,
+                subActive: "Active",
+                subExpired: "Expired",
+                savedLocal: "Saved on this device",
+                registeredOn: (d) => `Registered: ${d}`,
+                specLine: (v, r) => `${v} vCPU • ${r} GB RAM`
             },
             ar: {
                 dir: "rtl",
@@ -518,7 +561,7 @@
                 envOutside: "افتح داخل Pi Browser لتفعيل SDK",
                 capKicker: "مجمّع الحوسبة الحي على الشبكة",
                 capTitle: "القوة الحاسوبية المتاحة",
-                capLiveDot: "● قياس حي",
+                capLiveDot: "● سجل محلي",
                 boostBtn: "+ دعم بحوسبة إضافية",
                 capLblVcpu: "أنوية vCPU المتاحة",
                 capLblRam: "الذاكرة RAM المتاحة",
@@ -537,10 +580,10 @@
                 domainNoteNeedLogin: "سجّل الدخول بحساب Pi أولاً ليتم تسجيل اسم المستخدم.",
                 domainNoteReached: (n, list) => `تم تسجيل ${n} جلسات (${list}). جاهز لإرسال طلب الدومين في Pi Browser.`,
                 logVisitBtn: "تسجيل زيارة رائد",
-                tabMkt: "خطط الحوسبة",
-                tabProv: "مزوّد العتاد",
-                tabDash: "لوحة القياس",
-                tabArch: "لماذا Pi Next",
+                tabMkt: "الخطط",
+                tabProv: "أضف جهازك",
+                tabDash: "خوادمي",
+                tabArch: "حول",
                 mktTitle: "خيارات الحوسبة والاشتراكات",
                 mktSub: "الدفع بـ Pi • اشتراك شهري أو سنوي",
                 billingMonthly: "شهري",
@@ -565,7 +608,7 @@
                 provLblRam: "الذاكرة RAM المخصصة",
                 provSubmit: "تسجيل عقدة عتاد خامل",
                 provFeedback: (alias, vcpu, ram, owner) => `تم تسجيل العقدة "${alias}" (${vcpu} vCPU، ${ram} GB RAM) وإضافتها للمجمّع (${owner}).`,
-                dashTitle: "السيرفرات والقياسات الحية",
+                dashTitle: "خوادمي",
                 pwdGenTitle: "توليد كلمة مرور وصول للعقدة",
                 pwdLenLabel: "الطول:",
                 pwdGenBtn: "توليد",
@@ -601,7 +644,28 @@
                 cardProbeBadge: "اختبار ناجح",
                 cardProbeRole: (user) => `اختبار دفع 0.01 Pi بواسطة @${user}`,
                 cpuLbl: "قياس المعالج:",
-                ramLbl: "قياس الذاكرة:"
+                ramLbl: "قياس الذاكرة:",
+                heroLine: "استأجر سيرفرًا وادفع بـPi — تبدأ الخطط من 10 Pi شهريًا.",
+                heroCta: "عرض الخطط",
+                advancedTools: "أدوات متقدمة",
+                aboutDetails: "حول pispace وحالة النطاق",
+                footerTerms: "الشروط",
+                capKickerSimple: "السعة المسجلة",
+                capTitleSimple: "سعة من العقد المسجلة فعليًا",
+                capDotSimple: "● سجل محلي",
+                capLblNodes: "عقد مسجلة",
+                capEmpty: "لا عقد مسجلة بعد — أضف جهازك لزيادة السعة. محفوظ على هذا الجهاز.",
+                capSaved: "محفوظ على هذا الجهاز حتى يُربط تخزين مشترك.",
+                provTitleSimple: "أضف جهازك",
+                provDescSimple: "سجّل عتادًا خاملًا. يُحفظ على هذا الجهاز ويُحسب في السعة المعروضة؛ المكافآت تحتاج موافقة Pi وتخزينًا مشتركًا.",
+                dashTitleSimple: "خوادمي",
+                dashEmptySubSimple: "اشترك في خطة أو أضف جهازك — سيظهر هنا ويبقى بعد التحديث.",
+                subExpires: (d) => `ينتهي: ${d}`,
+                subActive: "نشط",
+                subExpired: "منتهٍ",
+                savedLocal: "محفوظ على هذا الجهاز",
+                registeredOn: (d) => `سُجّل: ${d}`,
+                specLine: (v, r) => `${v} vCPU • ${r} GB RAM`
             },
             zh: {
                 dir: "ltr",
@@ -618,7 +682,7 @@
                 envOutside: "请在 Pi Browser 中打开以使用 Pi SDK",
                 capKicker: "实时网络算力池",
                 capTitle: "可用计算能力",
-                capLiveDot: "● 实时遥测",
+                capLiveDot: "● 本地记录",
                 boostBtn: "+ 扩容算力",
                 capLblVcpu: "可用 vCPU",
                 capLblRam: "可用内存",
@@ -637,10 +701,10 @@
                 domainNoteNeedLogin: "请先使用 Pi 登录以便记录您的用户名。",
                 domainNoteReached: (n, list) => `已记录 ${n} 个独立会话（${list}）。可在 Pi Browser 中提交域名认领。`,
                 logVisitBtn: "记录先锋访问",
-                tabMkt: "算力套餐",
-                tabProv: "节点提供方",
-                tabDash: "监控面板",
-                tabArch: "Pi Next 优势",
+                tabMkt: "套餐",
+                tabProv: "添加设备",
+                tabDash: "我的服务器",
+                tabArch: "关于",
                 mktTitle: "多档算力与订阅方案",
                 mktSub: "使用 Pi 支付 • 月付或年付",
                 billingMonthly: "月付",
@@ -665,7 +729,7 @@
                 provLblRam: "分配内存 RAM",
                 provSubmit: "注册闲置硬件节点",
                 provFeedback: (alias, vcpu, ram, owner) => `节点“${alias}”（${vcpu} vCPU，${ram} GB RAM）已加入算力池与 A2U 追踪（${owner}）。`,
-                dashTitle: "在线服务器与遥测",
+                dashTitle: "我的服务器",
                 pwdGenTitle: "生成节点访问密码",
                 pwdLenLabel: "长度：",
                 pwdGenBtn: "生成",
@@ -701,7 +765,28 @@
                 cardProbeBadge: "测试已通过",
                 cardProbeRole: (user) => `@${user} 的 0.01 Pi 主网测试`,
                 cpuLbl: "CPU 遥测：",
-                ramLbl: "内存遥测："
+                ramLbl: "内存遥测：",
+                heroLine: "租用服务器并用 Pi 支付 — 套餐每月 10 Pi 起。",
+                heroCta: "查看套餐",
+                advancedTools: "高级工具",
+                aboutDetails: "关于 pispace 与域名状态",
+                footerTerms: "条款",
+                capKickerSimple: "已注册容量",
+                capTitleSimple: "来自已注册节点的容量",
+                capDotSimple: "● 本地记录",
+                capLblNodes: "已注册节点",
+                capEmpty: "尚未注册节点 — 添加您的设备以扩充容量。保存在本设备。",
+                capSaved: "保存在本设备，直到连接共享存储。",
+                provTitleSimple: "添加您的设备",
+                provDescSimple: "注册闲置硬件。保存在本设备并计入所示容量；奖励需要 Pi 批准与共享存储。",
+                dashTitleSimple: "我的服务器",
+                dashEmptySubSimple: "订阅套餐或添加设备 — 将显示在此并在刷新后保留。",
+                subExpires: (d) => `到期：${d}`,
+                subActive: "有效",
+                subExpired: "已过期",
+                savedLocal: "保存在本设备",
+                registeredOn: (d) => `注册于：${d}`,
+                specLine: (v, r) => `${v} vCPU • ${r} GB RAM`
             },
             ru: {
                 dir: "ltr",
@@ -718,7 +803,7 @@
                 envOutside: "Откройте в Pi Browser для работы Pi SDK",
                 capKicker: "Живой пул мощностей сети",
                 capTitle: "Доступная вычислительная мощность",
-                capLiveDot: "● Телеметрия онлайн",
+                capLiveDot: "● Локальный реестр",
                 boostBtn: "+ Добавить мощность",
                 capLblVcpu: "Доступно vCPU",
                 capLblRam: "Доступно RAM",
@@ -738,9 +823,9 @@
                 domainNoteReached: (n, list) => `Зафиксировано уникальных сессий: ${n} (${list}). Можно отправить клейм домена в Pi Browser.`,
                 logVisitBtn: "Отметить визит пионера",
                 tabMkt: "Тарифы",
-                tabProv: "Провайдер",
-                tabDash: "Мониторинг",
-                tabArch: "Зачем Pi Next",
+                tabProv: "Ваше устройство",
+                tabDash: "Мои серверы",
+                tabArch: "О проекте",
                 mktTitle: "Варианты вычислений и подписки",
                 mktSub: "Оплата в Pi • Ежемесячно или ежегодно",
                 billingMonthly: "Месяц",
@@ -801,23 +886,85 @@
                 cardProbeBadge: "Тест пройден",
                 cardProbeRole: (user) => `Тест 0.01 Pi в Mainnet от @${user}`,
                 cpuLbl: "Телеметрия CPU:",
-                ramLbl: "Телеметрия RAM:"
+                ramLbl: "Телеметрия RAM:",
+                heroLine: "Арендуйте сервер и платите в Pi — тарифы от 10 Pi/мес.",
+                heroCta: "Смотреть тарифы",
+                advancedTools: "Расширенные инструменты",
+                aboutDetails: "О pispace и статусе домена",
+                footerTerms: "Условия",
+                capKickerSimple: "Зарегистрированная мощность",
+                capTitleSimple: "Мощность зарегистрированных узлов",
+                capDotSimple: "● Локальный реестр",
+                capLblNodes: "Узлов зарегистрировано",
+                capEmpty: "Узлов пока нет — добавьте устройство. Сохранено на этом устройстве.",
+                capSaved: "Сохранено на этом устройстве до подключения общего хранилища.",
+                provTitleSimple: "Добавьте ваше устройство",
+                provDescSimple: "Зарегистрируйте простаивающее железо. Сохраняется на устройстве и учитывается в мощности; награды требуют одобрения Pi и общего хранилища.",
+                dashTitleSimple: "Мои серверы",
+                dashEmptySubSimple: "Оформите тариф или добавьте устройство — появится здесь и сохранится после обновления.",
+                subExpires: (d) => `Истекает: ${d}`,
+                subActive: "Активно",
+                subExpired: "Истекло",
+                savedLocal: "Сохранено на этом устройстве",
+                registeredOn: (d) => `Зарегистрировано: ${d}`,
+                specLine: (v, r) => `${v} vCPU • ${r} GB RAM`
             }
         };
 
-        let currentLang = "en";
-        let billingCycle = "monthly";
+
+        // Single persistence point. Local now; sync() is the documented
+        // hook for shared storage (DATABASE_URL / SUPABASE_*) when the
+        // owner provides it — no fake backend is simulated here.
+        const Store = {
+            key: "pispace-state-v1",
+            load() {
+                try {
+                    const raw = localStorage.getItem(this.key);
+                    const parsed = raw ? JSON.parse(raw) : null;
+                    if (parsed && parsed.version === 1) return Object.assign(this.empty(), parsed);
+                } catch (e) {}
+                return this.empty();
+            },
+            empty() {
+                return { version: 1, lang: "en", billingCycle: "monthly",
+                         subscriptions: [], nodes: [], visits: [], probes: [] };
+            },
+            save(state) {
+                try { localStorage.setItem(this.key, JSON.stringify(state)); } catch (e) {}
+                this.sync(state);
+            },
+            sync(state) { /* TODO(owner infra): POST to shared DB API when configured. */ }
+        };
+        const appState = Store.load();
+        function persist() { Store.save(appState); }
+        function computeCapacity(nodes) {
+            return (nodes || []).reduce((acc, n) => ({
+                vcpu: acc.vcpu + (Number(n.vcpu) || 0),
+                ram: acc.ram + (Number(n.ram) || 0),
+                count: acc.count + 1
+            }), { vcpu: 0, ram: 0, count: 0 });
+        }
+        function subscriptionExpiry(startIso, cycle) {
+            const days = cycle === "yearly" ? 365 : 30;
+            return new Date(new Date(startIso).getTime() + days * 86400000).toISOString();
+        }
+        function isActiveSubscription(sub, nowIso) {
+            return new Date(sub.expiresAt).getTime() > new Date(nowIso || Date.now()).getTime();
+        }
+        function escHtml(v) {
+            return String(v == null ? "" : v).replace(/[&<>"']/g, (c) =>
+                ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        let currentLang = appState.lang || "en";
+        let billingCycle = appState.billingCycle || "monthly";
         let activeCount = 0;
-        let loggedPioneers = [];
+        let loggedPioneers = appState.visits || [];
         let isPiBrowserReady = false;
         let currentWalletDisplay = null;
         let lastTraceMessage = null;
 
-        let poolState = {
-            availVcpu: 128,
-            availRam: 512,
-            loadPct: 34
-        };
+        let poolState = computeCapacity(appState.nodes);
 
         function setTrace(text) {
             lastTraceMessage = text;
@@ -851,9 +998,11 @@
             lenInput.value = length;
 
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*";
+            const buf = new Uint32Array(length);
+            crypto.getRandomValues(buf);
             let result = "";
             for (let i = 0; i < length; i++) {
-                result += chars.charAt(Math.floor(Math.random() * chars.length));
+                result += chars.charAt(buf[i] % chars.length);
             }
             document.getElementById("pwd-output").value = result;
             document.getElementById("pwd-copy-label").innerText = t("pwdCopyBtn");
@@ -874,23 +1023,25 @@
         }
 
         function refreshCapacityBar() {
-            document.getElementById("cap-val-vcpu").innerText = `${poolState.availVcpu} vCPU`;
-            document.getElementById("cap-val-ram").innerText = `${poolState.availRam} GB`;
-            const clampedLoad = Math.max(8, Math.min(96, Math.round(poolState.loadPct)));
-            document.getElementById("cap-val-util").innerText = `${clampedLoad}%`;
-            document.getElementById("cap-progress-bar").style.width = `${clampedLoad}%`;
+            poolState = computeCapacity(appState.nodes);
+            document.getElementById("cap-val-vcpu").innerText = `${poolState.vcpu} vCPU`;
+            document.getElementById("cap-val-ram").innerText = `${poolState.ram} GB`;
+            document.getElementById("cap-val-util").innerText = `${poolState.count}`;
+            document.getElementById("cap-progress-bar").style.width =
+                `${Math.min(100, poolState.count * 25)}%`;
+            const note = document.getElementById("cap-empty-note");
+            if (note) note.innerText = poolState.count === 0 ? t("capEmpty") : t("capSaved");
         }
 
         function boostNetworkCapacity() {
-            poolState.availVcpu += 16;
-            poolState.availRam += 64;
-            poolState.loadPct = Math.max(12, poolState.loadPct - 3);
-            refreshCapacityBar();
+            // Honest action: capacity only grows by registering a real node.
+            switchTab('provider');
         }
 
         function setBillingCycle(cycle) {
             if (cycle !== "monthly" && cycle !== "yearly") return;
             billingCycle = cycle;
+            appState.billingCycle = cycle; persist();
 
             const mBtn = document.getElementById("billing-monthly-btn");
             const yBtn = document.getElementById("billing-yearly-btn");
@@ -939,6 +1090,7 @@
         function setLanguage(lang) {
             if (!I18N[lang]) return;
             currentLang = lang;
+            appState.lang = lang; persist();
             const pack = I18N[lang];
 
             document.documentElement.lang = pack.langAttr;
@@ -973,13 +1125,13 @@
                 envEl.innerText = t("envOutside");
             }
 
-            document.getElementById("cap-kicker").innerText = t("capKicker");
-            document.getElementById("cap-title").innerText = t("capTitle");
-            document.getElementById("cap-live-dot").innerText = t("capLiveDot");
+            document.getElementById("cap-kicker").innerText = t("capKickerSimple");
+            document.getElementById("cap-title").innerText = t("capTitleSimple");
+            document.getElementById("cap-live-dot").innerText = t("capDotSimple");
             document.getElementById("boost-btn-text").innerText = t("boostBtn");
             document.getElementById("cap-lbl-vcpu").innerText = t("capLblVcpu");
             document.getElementById("cap-lbl-ram").innerText = t("capLblRam");
-            document.getElementById("cap-lbl-util").innerText = t("capLblUtil");
+            document.getElementById("cap-lbl-util").innerText = t("capLblNodes");
             refreshCapacityBar();
 
             document.getElementById("domain-kicker").innerText = t("domainKicker");
@@ -1006,16 +1158,16 @@
             setTrace(lastTraceMessage || t("traceIdle"));
             renderComputePlans();
 
-            document.getElementById("prov-title").innerText = t("provTitle");
+            document.getElementById("prov-title").innerText = t("provTitleSimple");
             document.getElementById("prov-badge").innerText = t("provBadge");
-            document.getElementById("prov-desc").innerText = t("provDesc");
+            document.getElementById("prov-desc").innerText = t("provDescSimple");
             document.getElementById("prov-lbl-alias").innerText = t("provLblAlias");
             document.getElementById("node-alias").placeholder = t("provPlaceholder");
             document.getElementById("prov-lbl-vcpu").innerText = t("provLblVcpu");
             document.getElementById("prov-lbl-ram").innerText = t("provLblRam");
             document.getElementById("prov-submit-btn").innerText = t("provSubmit");
 
-            document.getElementById("dash-title").innerText = t("dashTitle");
+            document.getElementById("dash-title").innerText = t("dashTitleSimple");
             document.getElementById("pwd-gen-title").innerText = t("pwdGenTitle");
             document.getElementById("pwd-len-label").innerText = t("pwdLenLabel");
             document.getElementById("pwd-gen-btn").innerText = t("pwdGenBtn");
@@ -1024,7 +1176,7 @@
             const emptyTitle = document.getElementById("dash-empty-title");
             const emptySub = document.getElementById("dash-empty-sub");
             if (emptyTitle) emptyTitle.innerText = t("dashEmptyTitle");
-            if (emptySub) emptySub.innerText = t("dashEmptySub");
+            if (emptySub) emptySub.innerText = t("dashEmptySubSimple");
 
             document.getElementById("arch-title").innerText = t("archTitle");
             document.getElementById("arch-b1").innerHTML = t("archB1");
@@ -1033,6 +1185,13 @@
 
             document.getElementById("footer-brand").innerText = t("footerBrand");
             document.getElementById("footer-policy").innerText = t("footerPolicy");
+            document.getElementById("footer-terms").innerText = t("footerTerms");
+            document.getElementById("hero-line").innerText = t("heroLine");
+            document.getElementById("hero-cta").innerText = t("heroCta");
+            document.getElementById("advanced-tools-label").innerText = t("advancedTools");
+            document.getElementById("advanced-tools-label-2").innerText = t("advancedTools");
+            document.getElementById("about-details-label").innerText = t("aboutDetails");
+            renderDashboard();
 
             const authStatusEl = document.getElementById("auth-status");
             if (window.piUser && window.piUser.username) {
@@ -1083,6 +1242,7 @@
             const uname = `@${window.piUser.username}`;
             if (!loggedPioneers.includes(uname)) {
                 loggedPioneers.push(uname);
+                appState.visits = loggedPioneers; persist();
             }
             refreshDomainStatusUI();
         }
@@ -1115,7 +1275,7 @@
 
         async function initPi() {
             setLanguage(currentLang);
-            generateNodePassword();
+            setBillingCycle(billingCycle);
             detectEnvironment();
 
             if (typeof Pi === 'undefined') {
@@ -1137,7 +1297,8 @@
             }
         }
 
-        async function authenticateUser(authTimeout) {
+        async function authenticateUser(authTimeout, attempt) {
+            attempt = attempt || 0;
             setStatus(t("authAuthenticating"), 'bg-purple-900');
             document.getElementById('login-btn').classList.add('hidden');
 
@@ -1168,6 +1329,7 @@
                     const uname = `@${data.username}`;
                     if (!loggedPioneers.includes(uname)) {
                         loggedPioneers.push(uname);
+                        appState.visits = loggedPioneers; persist();
                     }
                     refreshDomainStatusUI();
                 } else {
@@ -1175,12 +1337,53 @@
                 }
             } catch (error) {
                 if (authTimeout) clearTimeout(authTimeout);
-                showLoginBtn("authTapToLogin");
+                if (attempt < 2 && typeof Pi !== 'undefined') {
+                    setTimeout(() => authenticateUser(null, attempt + 1), 1500);
+                } else {
+                    showLoginBtn("authTapToLogin");
+                }
             }
         }
 
-        function onIncompletePaymentFound(payment) {
-            console.log("Incomplete payment:", payment);
+        function activateSubscription(meta, paymentId, txid) {
+            if (!meta || !meta.planId) return false;
+            if (appState.subscriptions.some((x) => x.paymentId === paymentId)) return false;
+            const plan = COMPUTE_PLANS.find((x) => x.id === meta.planId);
+            if (!plan) return false;
+            const cycle = meta.billingCycle === "yearly" ? "yearly" : "monthly";
+            const startedAt = new Date().toISOString();
+            appState.subscriptions.push({
+                planId: plan.id, billingCycle: cycle,
+                amount: cycle === "yearly" ? plan.yearlyPi : plan.monthlyPi,
+                paymentId: paymentId, txid: txid || null,
+                username: window.piUser ? window.piUser.username : null,
+                startedAt: startedAt,
+                expiresAt: subscriptionExpiry(startedAt, cycle)
+            });
+            persist(); renderDashboard();
+            return true;
+        }
+
+        async function onIncompletePaymentFound(payment) {
+            try {
+                const paymentId = payment && payment.identifier;
+                const txid = payment && payment.transaction && payment.transaction.txid;
+                if (!paymentId) return;
+                if (txid) {
+                    const res = await fetch('/api/complete', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ paymentId, txid })
+                    });
+                    if (res.ok) activateSubscription(payment.metadata, paymentId, txid);
+                } else {
+                    await fetch('/api/approve', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ paymentId })
+                    });
+                }
+            } catch (e) { console.error("Incomplete payment handling:", e); }
         }
 
         function switchTab(tabId) {
@@ -1199,62 +1402,76 @@
 
         function appendTelemetryCard(title, badgeText, roleText, vcpuCap, ramCap, extraMeta) {
             const dash = document.getElementById('deployedInstances');
-            if (activeCount === 0) {
-                dash.innerHTML = '';
-            }
-            activeCount += 1;
-            updateAllocationCounter();
-
-            const cpuLoad = Math.floor(14 + Math.random() * 28);
-            const ramUsed = (ramCap * (0.22 + Math.random() * 0.25)).toFixed(1);
-
+            const empty = document.getElementById('dash-empty-card');
+            if (empty) dash.innerHTML = '';
             const card = document.createElement('div');
             card.className = 'glass-card p-4';
             card.innerHTML = `
                 <div class="flex justify-between items-center gap-2 mb-1.5">
-                    <h3 class="font-bold text-purple-300 text-sm">${title}</h3>
-                    <span class="text-[11px] bg-emerald-900/80 text-emerald-200 px-2.5 py-0.5 rounded-full">${badgeText}</span>
+                    <h3 class="font-bold text-purple-300 text-sm">${escHtml(title)}</h3>
+                    <span class="text-[11px] bg-emerald-900/80 text-emerald-200 px-2.5 py-0.5 rounded-full">${escHtml(badgeText)}</span>
                 </div>
-                <p class="text-xs text-slate-300 mb-2.5">${roleText}</p>
-                <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-900/80 border border-slate-800 rounded-lg p-2.5 mb-2">
-                    <div>
-                        <span class="text-slate-400">${t("cpuLbl")}</span>
-                        <span class="text-purple-200 font-semibold">${cpuLoad}% / ${vcpuCap} vCPU</span>
-                    </div>
-                    <div>
-                        <span class="text-slate-400">${t("ramLbl")}</span>
-                        <span class="text-sky-200 font-semibold">${ramUsed} / ${ramCap} GB</span>
-                    </div>
-                </div>
-                <p class="text-[11px] text-slate-400 font-mono">${extraMeta}</p>
+                <p class="text-xs text-slate-300 mb-2.5">${escHtml(roleText)}</p>
+                <p class="text-[11px] text-slate-300">${escHtml(t("specLine", vcpuCap, ramCap))} • ${escHtml(t("savedLocal"))}</p>
+                <p class="text-[11px] text-slate-400 font-mono mt-1">${escHtml(extraMeta)}</p>
             `;
             dash.prepend(card);
+        }
+
+        function renderDashboard() {
+            const dash = document.getElementById('deployedInstances');
+            if (!dash) return;
+            const cards = [];
+            appState.subscriptions.forEach((sub) => {
+                const plan = COMPUTE_PLANS.find((x) => x.id === sub.planId) || COMPUTE_PLANS[0];
+                const name = plan.name[currentLang] || plan.name.en;
+                const active = isActiveSubscription(sub);
+                cards.push({ title: `${name} (${sub.amount} Pi)`,
+                    badge: active ? t("subActive") : t("subExpired"),
+                    role: t("cardSubRole", sub.username || ""),
+                    vcpu: plan.vcpu, ram: plan.ram,
+                    meta: `${t("subExpires", String(sub.expiresAt).slice(0, 10))} • TXID: ${String(sub.txid || "").slice(0, 14)}...` });
+            });
+            appState.nodes.forEach((node) => {
+                cards.push({ title: node.alias, badge: t("cardProviderBadge"),
+                    role: t("cardProviderRole", node.owner || ""),
+                    vcpu: node.vcpu, ram: node.ram,
+                    meta: t("registeredOn", String(node.registeredAt || "").slice(0, 10)) });
+            });
+            appState.probes.forEach((probe) => {
+                cards.push({ title: `Mainnet Probe (${MICRO_TEST_AMOUNT} Pi)`,
+                    badge: t("cardProbeBadge"),
+                    role: t("cardProbeRole", probe.username || ""),
+                    vcpu: 2, ram: 4,
+                    meta: `TXID: ${String(probe.txid || "").slice(0, 14)}...` });
+            });
+            activeCount = cards.length;
+            updateAllocationCounter();
+            if (cards.length === 0) {
+                dash.innerHTML = `<div id="dash-empty-card" class="glass-card p-6 text-center">
+                    <p id="dash-empty-title" class="text-sm text-slate-300 font-medium">${escHtml(t("dashEmptyTitle"))}</p>
+                    <p id="dash-empty-sub" class="text-xs text-slate-400 mt-1">${escHtml(t("dashEmptySubSimple"))}</p></div>`;
+                return;
+            }
+            dash.innerHTML = '';
+            cards.slice().reverse().forEach((c) =>
+                appendTelemetryCard(c.title, c.badge, c.role, c.vcpu, c.ram, c.meta));
         }
 
         function registerNode() {
             const aliasInput = document.getElementById('node-alias').value.trim();
             const vcpu = Number(document.getElementById('node-vcpu').value);
             const ram = Number(document.getElementById('node-ram').value);
-            const alias = aliasInput || `pispace-node-${Math.floor(100 + Math.random() * 900)}`;
+            const alias = aliasInput || `pispace-node-${appState.nodes.length + 1}`;
             const owner = window.piUser?.username ? `@${window.piUser.username}` : "Pi Session";
-
-            poolState.availVcpu += vcpu;
-            poolState.availRam += ram;
-            poolState.loadPct = Math.max(10, poolState.loadPct - 2);
+            appState.nodes.push({ alias, vcpu, ram, owner,
+                registeredAt: new Date().toISOString() });
+            persist();
             refreshCapacityBar();
-
+            renderDashboard();
             const feedback = document.getElementById('provider-feedback');
             feedback.classList.remove('hidden');
             feedback.innerText = t("provFeedback", alias, vcpu, ram, owner);
-
-            appendTelemetryCard(
-                `${alias}`,
-                t("cardProviderBadge"),
-                t("cardProviderRole", owner),
-                vcpu,
-                ram,
-                `Pool Endpoint: node://${alias}.pispace.pinet`
-            );
         }
 
         async function executePiPayment({ amount, memo, metadata, onSuccess }) {
@@ -1342,16 +1559,15 @@
                 amount: MICRO_TEST_AMOUNT,
                 memo: "pispace Mainnet 0.01 Pi payment verification",
                 metadata: { type: "mainnet_probe", amount: MICRO_TEST_AMOUNT, project: "pispace", flow: "U2A" },
-                onSuccess: (_paymentId, txid) => {
+                onSuccess: (paymentId, txid) => {
+                    if (!appState.probes.some((x) => x.paymentId === paymentId)) {
+                        appState.probes.push({ paymentId, txid,
+                            username: window.piUser.username,
+                            at: new Date().toISOString() });
+                        persist();
+                    }
+                    renderDashboard();
                     alert(t("alertMicroOk"));
-                    appendTelemetryCard(
-                        `Mainnet Probe (${MICRO_TEST_AMOUNT} Pi)`,
-                        t("cardProbeBadge"),
-                        t("cardProbeRole", window.piUser.username),
-                        2,
-                        4,
-                        `TXID: ${txid.slice(0, 14)}...`
-                    );
                 }
             });
         }
@@ -1365,21 +1581,11 @@
                 amount: amount,
                 memo: `pispace ${planObj.id} (${billingCycle})`,
                 metadata: { planId: planObj.id, billingCycle: billingCycle, project: "pispace", flow: "U2A" },
-                onSuccess: (_paymentId, txid) => {
-                    poolState.availVcpu = Math.max(vcpu, poolState.availVcpu - vcpu);
-                    poolState.availRam = Math.max(ram, poolState.availRam - ram);
-                    poolState.loadPct = Math.min(95, poolState.loadPct + 4);
-                    refreshCapacityBar();
-
+                onSuccess: (paymentId, txid) => {
+                    activateSubscription(
+                        { planId: planObj.id, billingCycle: billingCycle },
+                        paymentId, txid);
                     alert(t("alertPaymentOk", planName, cycleLbl));
-                    appendTelemetryCard(
-                        `${planName} (${amount} Pi)`,
-                        t("cardSubBadge", cycleLbl),
-                        t("cardSubRole", window.piUser.username),
-                        vcpu,
-                        ram,
-                        `TXID: ${txid.slice(0, 14)}...`
-                    );
                     switchTab('dashboard');
                 }
             });
